@@ -380,3 +380,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .assistant-location-note{gap:7px;padding:10px}
  .assistant-location-note small{font-size:8px}
 }
+
+
+/* Language and region popup presentation */
+#popup-content .popup-shortcuts:has(.popup-shortcut:nth-child(4)){grid-template-columns:repeat(3,minmax(0,1fr))}
+#popup-content .popup-shortcut{position:relative}
+#popup-content .popup-shortcut>span{font-size:14px;font-weight:750}
+#popup-content .popup-shortcut:nth-child(2)>span{font-size:17px}
+@media(max-width:560px){
+ #popup-content .popup-shortcuts:has(.popup-shortcut:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
