@@ -40,7 +40,7 @@ if (/key: DATABASE_URL/.test(renderConfig)) {
 }
 
 const serviceWorker = await readFile('service-worker.js', 'utf8');
-if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v10['"]/.test(serviceWorker)) {
+if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v11['"]/.test(serviceWorker)) {
   console.error('service-worker.js must use the current app-shell cache version.');
   process.exitCode = 1;
 }
@@ -93,6 +93,8 @@ const assistantElements = [
   'id="city-filter"',
   'id="load-more"',
   'id="reset-search"',
+  'id="open-menu"',
+  'id="design-popup"',
 ];
 for (const element of assistantElements) {
   if (!html.includes(element)) {
@@ -111,6 +113,8 @@ for (const feature of [
   "document.querySelector('#city-filter')",
   "document.querySelector('#reset-search')",
   "resetSearchButton.addEventListener('click'",
+  "document.querySelector('#open-menu').addEventListener('click'",
+  "function openDesignPopup(view='menu')",
   "params.set('country',country.toUpperCase())",
   "if(category!=='all')params.set('category',category)",
   "params.set('city',city)",
