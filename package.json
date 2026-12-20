@@ -11,7 +11,7 @@
     "build:api": "tsc -p backend/tsconfig.json",
     "start:api": "node backend/dist/server.js",
     "check:frontend": "node --check app.js",
-    "check:project": "node scripts/check-project.mjs",
+    "check:project": "node --check scripts/check-project.mjs && node --check scripts/migrate.mjs && node scripts/check-project.mjs",
     "check": "npm run check:frontend && npm run check:project && npm run check:migrations && npm run build:api && npm run test:catalog && npm run test:listings && npm run test:businesses",
     "check:migrations": "node scripts/check-migrations.mjs",
     "test:catalog": "node scripts/test-catalog.mjs",
