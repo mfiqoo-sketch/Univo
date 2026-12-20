@@ -23,7 +23,7 @@ This folder contains the first runnable backend shell. It is intentionally small
 - `GET /api/v1/admin/businesses/pending` — lists pending business submissions for active admin accounts only.
 - `POST /api/v1/admin/businesses/{businessId}/review` — approves or rejects a pending profile; requires admin role and records a review audit event. Rejections require a reason.
 - `GET /api/v1/businesses` — returns published public business profile fields only; supports `q`, `category`, `country` (two-letter code), `city`, `limit` and `offset`. Search covers name, description, category and city. Private address/contact fields are not returned. Requires PostgreSQL and returns HTTP 503 if no database is configured.
-- `GET /api/v1/discover` — combines published products, services and businesses in one result stream; supports `q`, `type`, `category`, `country`, `city`, `limit` and `offset`. Private business addresses are excluded. Requires PostgreSQL and returns HTTP 503 if no database is configured.
+- `GET /api/v1/discover` — combines published products, services, businesses and public people profiles in one result stream; supports `q`, `type`, `category`, `country`, `city`, `limit` and `offset`. Private business addresses are excluded. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 - `GET /api/v1/listings` — returns published listings only. Supports optional `q` full-text-style substring matching across title, description, category and city, plus `type`, `category`, `country`, `city`, `limit` and `offset` filters. Search text is parameterized and limited to 120 characters. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 
 ## Database foundation
@@ -46,5 +46,5 @@ The session migration is `migrations/002_user_sessions.sql`. Business moderation
 
 ## Unified global discovery
 
-`GET /api/v1/discover` combines published products, services and business profiles into one location-aware result stream. Supported query parameters are `q`, `type` (`product`, `service`, or `business`), `category`, `country` (two-letter code), `city`, `limit` (1–50), and `offset`. Results use a shared shape with `kind`, `title`, `description`, category, location, and optional price/currency fields. Business private addresses are never included. The endpoint requires the configured PostgreSQL database and returns 503 while it is unavailable. It is an API foundation; the GitHub Pages preview is not yet connected to a live backend or populated database.
+`GET /api/v1/discover` combines published products, services and business profiles into one location-aware result stream. Supported query parameters are `q`, `type` (`product`, `service`, `business`, or `people`), `category`, `country` (two-letter code), `city`, `limit` (1–50), and `offset`. Results use a shared shape with `kind`, `title`, `description`, category, location, and optional price/currency fields. Business private addresses are never included. The endpoint requires the configured PostgreSQL database and returns 503 while it is unavailable. It is an API foundation; the GitHub Pages preview is not yet connected to a live backend or populated database.
 
