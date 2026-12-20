@@ -67,7 +67,7 @@ export function registerDiscoveryRoutes(app: FastifyInstance, database: Discover
       conditions.push(`(title ILIKE $${parameter} OR COALESCE(description, '') ILIKE $${parameter} OR COALESCE(category_slug, '') ILIKE $${parameter} OR COALESCE(city, '') ILIKE $${parameter})`);
     }
 
-    values.push(limit);
+    values.push(limit + 1);
     const limitParameter = values.length;
     values.push(offset);
     const offsetParameter = values.length;
@@ -98,8 +98,8 @@ export function registerDiscoveryRoutes(app: FastifyInstance, database: Discover
     reply.header('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
     return reply.send({
       data: {
-        items: result.rows,
-        pagination: { limit, offset, has_more: result.rows.length === limit },
+        items: result.rows.slice(0, limit),
+        pagination: { limit, offset, has_more: result.rows.length > limit },
       },
     });
   });
