@@ -37,3 +37,42 @@ document.querySelector('#coming-soon').addEventListener('click',()=>notify('UNIV
 document.querySelector('#profile-button').addEventListener('click',()=>notify('User accounts will be added in a future release.'));
 document.querySelector('#year').textContent=new Date().getFullYear();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
+
+
+/* UNIVO AI assistant preview */
+const assistantPanel=document.querySelector('#assistant-panel');
+const assistantInput=document.querySelector('#assistant-input');
+const assistantResponse=document.querySelector('#assistant-response');
+const voiceButton=document.querySelector('#voice-button');
+const voiceStatus=document.querySelector('#voice-status');
+function openAssistant(){assistantPanel.hidden=false;document.body.classList.add('assistant-open');setTimeout(()=>assistantInput.focus(),80)}
+function closeAssistant(){assistantPanel.hidden=true;document.body.classList.remove('assistant-open');document.querySelector('#open-ai').focus()}
+document.querySelector('#open-ai').addEventListener('click',openAssistant);
+document.querySelector('#close-ai').addEventListener('click',closeAssistant);
+document.querySelector('#assistant-backdrop').addEventListener('click',closeAssistant);
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistantPanel.hidden)closeAssistant()});
+document.querySelectorAll('[data-prompt]').forEach(button=>button.addEventListener('click',()=>{assistantInput.value=button.dataset.prompt;assistantInput.focus()}));
+function sendAssistantRequest(){
+  const request=assistantInput.value.trim();
+  if(!request){assistantInput.focus();voiceStatus.textContent='Please enter a request first.';return}
+  assistantResponse.hidden=false;
+  assistantResponse.textContent='Your request: “'+request+'” — The assistant interface is ready. Live global search and AI responses will be connected in the next development stage.';
+}
+document.querySelector('#assistant-send').addEventListener('click',sendAssistantRequest);
+assistantInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAssistantRequest()}});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+  const recognition=new SpeechRecognition();
+  recognition.lang=navigator.language||'ur-PK';
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+  recognition.onstart=()=>{voiceButton.classList.add('listening');voiceStatus.textContent='Listening…'};
+  recognition.onresult=event=>{assistantInput.value=(assistantInput.value+' '+event.results[0][0].transcript).trim();voiceStatus.textContent='Voice captured — review your words.';assistantInput.focus()};
+  recognition.onerror=()=>{voiceStatus.textContent='Voice input unavailable. Please type instead.'};
+  recognition.onend=()=>voiceButton.classList.remove('listening');
+  voiceButton.addEventListener('click',()=>{try{recognition.start()}catch(error){voiceStatus.textContent='Voice input is already active.'}});
+}else{
+  voiceButton.disabled=true;
+  voiceButton.title='Voice input is not supported by this browser';
+  voiceStatus.textContent='Voice input not supported here';
+}
