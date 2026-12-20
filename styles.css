@@ -159,3 +159,12 @@ h1 span{
 @media(max-width:560px){
   .bottom-nav{background:rgba(17,16,14,.96);border-top-color:rgba(224,195,132,.2)}
 }
+
+
+/* Optional country and city filters */
+.location-filters{display:flex;gap:10px;margin:12px 2px 0}
+.location-filters label{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 12px;border:1px solid rgba(224,195,132,.2);border-radius:12px;background:#171615;flex:1}
+.location-filters label span{font-size:10px;color:#c6b58f;white-space:nowrap}
+.location-filters input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f7f3ea;font:12px 'DM Sans',sans-serif}
+.location-filters input::placeholder{color:#827969}
+@media(max-width:560px){.location-filters{gap:7px}.location-filters label{display:block;padding:8px 10px}.location-filters label span{display:block;margin-bottom:5px}.location-filters input{font-size:12px}}
