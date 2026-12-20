@@ -18,6 +18,7 @@ type ListingQuery = {
 };
 
 type ListingFilters = {
+  q?: string;
   type?: string;
   category?: string;
   country?: string;
@@ -39,7 +40,8 @@ export function registerListingRoutes(app: FastifyInstance, database: ListingQue
       });
     }
 
-    const { type, category, country, city } = request.query;
+    const { q, type, category, country, city } = request.query;
+    const normalizedQuery = q?.trim();
     const normalizedType = type?.trim().toLowerCase();
     const normalizedCategory = category?.trim().toLowerCase();
     const normalizedCountry = country?.trim().toUpperCase();
@@ -48,6 +50,7 @@ export function registerListingRoutes(app: FastifyInstance, database: ListingQue
     const offset = request.query.offset === undefined ? 0 : Number(request.query.offset);
 
     if (
+      (normalizedQuery !== undefined && (normalizedQuery.length < 1 || normalizedQuery.length > 120)) ||
       (normalizedType && !supportedTypes.has(normalizedType)) ||
       (normalizedCategory && !/^[a-z0-9-]{1,80}$/.test(normalizedCategory)) ||
       (normalizedCountry && !/^[A-Z]{2}$/.test(normalizedCountry)) ||
@@ -76,6 +79,14 @@ export function registerListingRoutes(app: FastifyInstance, database: ListingQue
     addFilter('category_slug', normalizedCategory);
     addFilter('country_code', normalizedCountry);
     addFilter('city', normalizedCity);
+
+    if (normalizedQuery) {
+      values.push(`%${normalizedQuery}%`);
+      const searchParameter = values.length;
+      conditions.push(
+        `(title ILIKE $${searchParameter} OR COALESCE(description, '') ILIKE $${searchParameter} OR COALESCE(category_slug, '') ILIKE $${searchParameter} OR COALESCE(city, '') ILIKE $${searchParameter})`,
+      );
+    }
 
     values.push(limit);
     const limitParameter = values.length;
