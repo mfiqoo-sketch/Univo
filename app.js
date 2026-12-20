@@ -73,7 +73,6 @@ function renderLiveResults(items,append=false){
 async function performDiscovery(query='',category='all',country='',city='',append=false){
   const requestId=++discoveryRequestId;
   const apiBase=window.UNIVO_CONFIG?.API_BASE_URL?.trim();
-  const typeMap={shopping:'product',services:'service',food:'business'};
   if(!apiBase){
     discoveryOffset=0;discoveryHasMore=false;loadMoreButton.hidden=true;
     filterContent(category,query);
@@ -87,8 +86,7 @@ async function performDiscovery(query='',category='all',country='',city='',appen
   try{
     const params=new URLSearchParams({limit:'20',offset:String(discoveryOffset)});
     if(query)params.set('q',query);
-    if(typeMap[category])params.set('type',typeMap[category]);
-    if(category==='vehicles'||category==='property')params.set('category',category);
+    if(category!=='all')params.set('category',category);
     if(country)params.set('country',country.toUpperCase());
     if(city)params.set('city',city);
     const endpoint=apiBase.replace(/\/+$/,'')+'/api/v1/discover?'+params;
