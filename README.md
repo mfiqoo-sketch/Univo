@@ -39,6 +39,7 @@ Open `index.html` in a browser or deploy this repository as a static website. Cu
 - [Product blueprint](docs/PRODUCT_BLUEPRINT.md)
 - [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md)
 - [Initial data model](docs/DATA_MODEL.md)
+- [Initial API contract](docs/API_CONTRACT.md)
 
 ## Development approach
 
