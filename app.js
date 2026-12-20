@@ -6,6 +6,7 @@ const loadMoreButton=document.querySelector('#load-more');
 const resetSearchButton=document.querySelector('#reset-search');
 let discoveryOffset=0;
 let discoveryHasMore=false;
+let discoveryRequestId=0;
 let lastDiscovery={query:'',category:'all',country:'',city:''};
 const cards=[...document.querySelectorAll('.category-card')];
 const listings=[...document.querySelectorAll('.listing-card')];
@@ -70,6 +71,7 @@ function renderLiveResults(items,append=false){
   emptyState.textContent='No published results found. Try a different search.';
 }
 async function performDiscovery(query='',category='all',country='',city='',append=false){
+  const requestId=++discoveryRequestId;
   const apiBase=window.UNIVO_CONFIG?.API_BASE_URL?.trim();
   const typeMap={shopping:'product',services:'service',food:'business'};
   if(!apiBase){
@@ -93,6 +95,7 @@ async function performDiscovery(query='',category='all',country='',city='',appen
     const response=await fetch(endpoint,{headers:{Accept:'application/json'},credentials:'omit'});
     if(!response.ok)throw new Error(response.status===503?'The discovery database is not ready yet.':'Global search is temporarily unavailable.');
     const payload=await response.json();
+    if(requestId!==discoveryRequestId)return;
     const items=Array.isArray(payload?.data?.items)?payload.data.items:[];
     renderLiveResults(items,append);
     discoveryOffset+=items.length;
@@ -101,13 +104,17 @@ async function performDiscovery(query='',category='all',country='',city='',appen
     loadMoreButton.textContent='Load more results';
     notify(items.length?(append?'More results loaded.':'Found '+items.length+' published results.'):'No published results found.');
   }catch(error){
-    notify(error.message||'Could not connect to global search.');
-    if(append)loadMoreButton.hidden=false;
+    if(requestId===discoveryRequestId){
+      notify(error.message||'Could not connect to global search.');
+      if(append)loadMoreButton.hidden=false;
+    }
   }finally{
-    searchButton.disabled=false;
-    searchButton.textContent='Search';
-    loadMoreButton.disabled=false;
-    if(loadMoreButton.textContent==='Loading…')loadMoreButton.textContent='Load more results';
+    if(requestId===discoveryRequestId){
+      searchButton.disabled=false;
+      searchButton.textContent='Search';
+      loadMoreButton.disabled=false;
+      if(loadMoreButton.textContent==='Loading…')loadMoreButton.textContent='Load more results';
+    }
   }
 }
 function runSearch(){
