@@ -74,7 +74,7 @@ async function runSearch(){
   searchButton.disabled=true;
   searchButton.textContent='Searching…';
   try{
-    const endpoint=apiBase.replace(/\\/+$/,'')+'/api/v1/discover?'+new URLSearchParams({q:query,limit:'20'});
+    const endpoint=apiBase.replace(/\/+$/,'')+'/api/v1/discover?'+new URLSearchParams({q:query,limit:'20'});
     const response=await fetch(endpoint,{headers:{Accept:'application/json'},credentials:'omit'});
     if(!response.ok)throw new Error(response.status===503?'The discovery database is not ready yet.':'Global search is temporarily unavailable.');
     const payload=await response.json();
