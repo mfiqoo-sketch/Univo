@@ -34,6 +34,12 @@ This repository contains the first frontend foundation and product blueprint. It
 
 Open `index.html` in a browser or deploy this repository as a static website. Current search, category filters, and navigation are frontend demonstrations using sample content only. No real orders or payments are processed.
 
+## Project documentation
+
+- [Product blueprint](docs/PRODUCT_BLUEPRINT.md)
+- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md)
+- [Initial data model](docs/DATA_MODEL.md)
+
 ## Development approach
 
 Build a useful, secure foundation first. Add real backend services and integrations incrementally, with user consent, provider terms, security reviews, and clear operating costs.
