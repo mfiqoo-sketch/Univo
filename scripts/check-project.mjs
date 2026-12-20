@@ -54,6 +54,35 @@ if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
   process.exitCode = 1;
 }
 
+
+const assistantElements = [
+  'id="open-ai"',
+  'id="assistant-panel"',
+  'id="assistant-input"',
+  'id="assistant-send"',
+  'id="voice-button"',
+  'id="assistant-response"',
+];
+for (const element of assistantElements) {
+  if (!html.includes(element)) {
+    console.error(`UNIVO AI interface is missing ${element}`);
+    process.exitCode = 1;
+  }
+}
+
+const app = await readFile('app.js', 'utf8');
+for (const feature of [
+  "document.querySelector('#open-ai')",
+  "document.querySelector('#assistant-send')",
+  'window.SpeechRecognition',
+  "document.querySelector('#close-ai')",
+]) {
+  if (!app.includes(feature)) {
+    console.error(`UNIVO AI interaction check is missing ${feature}`);
+    process.exitCode = 1;
+  }
+}
+
 if (process.exitCode) {
   console.error('UNIVO project checks failed.');
 } else {
