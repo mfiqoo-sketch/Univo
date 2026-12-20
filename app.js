@@ -129,6 +129,9 @@ resetSearchButton.addEventListener('click',()=>{
 });
 searchButton.addEventListener('click',runSearch);
 searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
+countryFilter.addEventListener('input',()=>{countryFilter.value=countryFilter.value.replace(/[^a-z]/gi,'').toUpperCase()});
+countryFilter.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
+cityFilter.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
 document.querySelector('#coming-soon').addEventListener('click',()=>notify('UNIVO Connect is planned for a future release.'));
 document.querySelector('#profile-button').addEventListener('click',()=>notify('User accounts will be added in a future release.'));
 document.querySelector('#profile-avatar').addEventListener('click',()=>notify('User accounts will be added in a future release.'));
