@@ -1,11 +1,14 @@
 import Fastify from 'fastify';
 import { config } from './config.js';
 import { checkDatabase, closeDatabase } from './db.js';
+import { registerAuthRoutes } from './auth.js';
 
 const app = Fastify({
   logger: { level: config.LOG_LEVEL },
   trustProxy: false,
 });
+
+registerAuthRoutes(app);
 
 app.get('/api/v1/health', async () => ({
   status: 'ok',
