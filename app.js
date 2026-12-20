@@ -36,6 +36,7 @@ cards.forEach(card=>card.addEventListener('click',()=>{
 function categoryForKind(kind){
   if(kind==='product')return 'shopping';
   if(kind==='service')return 'services';
+  if(kind==='people')return 'services';
   return 'food';
 }
 function renderLiveResults(items,append=false){
@@ -164,7 +165,7 @@ function sendAssistantRequest(){
   activeCategory='all';
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
   const intent=request.toLowerCase();
-  const type=/\b(product|products|item|items|buy|shopping)\b/.test(intent)?'product':/\b(service|services|repair|repairing|professional|professionals)\b/.test(intent)?'service':/\b(business|businesses|shop|shops|company|companies)\b/.test(intent)?'business':'';
+  const type=/\b(product|products|item|items|buy|shopping)\b/.test(intent)?'product':/\b(people|person|professional|professionals|technician|technicians|worker|workers|expert|experts)\b/.test(intent)?'people':/\b(service|services|repair|repairing)\b/.test(intent)?'service':/\b(business|businesses|shop|shops|company|companies)\b/.test(intent)?'business':'';
   resultsTitle.textContent='UNIVO discovery: '+request;
   closeAssistant();
   runSearch(type);
