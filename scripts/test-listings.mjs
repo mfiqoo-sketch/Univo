@@ -29,18 +29,26 @@ registerListingRoutes(app, {
 try {
   const filtered = await app.inject({
     method: 'GET',
-    url: '/api/v1/listings?type=service&category=services&country=pk&city=Karachi&limit=10&offset=0',
+    url: '/api/v1/listings?q=solar%20repair&type=service&category=services&country=pk&city=Karachi&limit=10&offset=0',
   });
   assert.equal(filtered.statusCode, 200);
   assert.equal(filtered.json().data.items[0].id, 'listing-1');
   assert.match(capturedSql, /status = 'published'/);
+  assert.match(capturedSql, /title ILIKE \$5/);
+  assert.match(capturedSql, /COALESCE\(description, ''\) ILIKE \$5/);
   assert.match(capturedSql, /ORDER BY created_at DESC/);
   assert.ok(!capturedSql.includes('Karachi'));
-  assert.deepEqual(capturedValues, ['service', 'services', 'PK', 'Karachi', 10, 0]);
+  assert.deepEqual(capturedValues, ['service', 'services', 'PK', 'Karachi', '%solar repair%', 10, 0]);
   assert.equal(filtered.json().data.pagination.has_more, false);
 
   const invalid = await app.inject({ method: 'GET', url: '/api/v1/listings?country=Pakistan' });
   assert.equal(invalid.statusCode, 400);
+
+  const longQuery = await app.inject({
+    method: 'GET',
+    url: `/api/v1/listings?q=${'a'.repeat(121)}`,
+  });
+  assert.equal(longQuery.statusCode, 400);
 
   const injection = await app.inject({
     method: 'GET',
