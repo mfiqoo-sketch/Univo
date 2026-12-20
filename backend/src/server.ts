@@ -5,6 +5,7 @@ import { registerAuthRoutes } from './auth.js';
 import { registerCatalogRoutes } from './catalog.js';
 import { registerListingRoutes } from './listings.js';
 import { registerBusinessRoutes } from './businesses.js';
+import { registerDiscoveryRoutes } from './discovery.js';
 
 const app = Fastify({
   logger: { level: config.LOG_LEVEL },
@@ -24,6 +25,7 @@ const listingDatabase = databasePool
 
 registerListingRoutes(app, listingDatabase);
 registerBusinessRoutes(app, listingDatabase);
+registerDiscoveryRoutes(app, listingDatabase);
 
 app.get('/api/v1/health', async () => ({
   status: 'ok',
