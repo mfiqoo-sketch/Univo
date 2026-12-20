@@ -346,3 +346,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .popup-shortcut{min-height:102px}
  .popup-preview-card{min-height:unset}
 }
+
+
+/* UNIVO AI assistant — refined discovery-first popup */
+.assistant-dialog{width:min(590px,100%);padding:25px;background:radial-gradient(ellipse at 92% 0%,rgba(206,165,88,.17),transparent 42%),linear-gradient(155deg,#242018 0%,#111113 72%);border-radius:26px}
+.assistant-head{padding-bottom:15px;border-bottom:1px solid rgba(224,195,132,.16)}
+.assistant-brand{display:flex;align-items:center;gap:11px}
+.assistant-brand>div{display:flex;flex-direction:column;gap:3px}
+.assistant-brand strong{font:750 14px Manrope,sans-serif;letter-spacing:1.5px;color:#f4e8cd}
+.assistant-brand small{font-size:10px;color:#a99e88}
+.assistant-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;font-size:19px}
+.assistant-welcome{margin:27px 0 18px}
+.assistant-welcome .eyebrow{font-size:9px;letter-spacing:1.6px}
+.assistant-welcome h2{font-size:26px;letter-spacing:-.6px;line-height:1.2}
+.assistant-welcome p{max-width:440px;font-size:12px;line-height:1.7;color:#b8ad99}
+.assistant-discovery-label{margin:0 0 9px;color:#cbb47d;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.assistant-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.assistant-examples button{min-height:39px;padding:10px 12px;border-radius:12px;text-align:left;font-size:10px;background:linear-gradient(145deg,#292319,#191714)}
+.assistant-location-note{display:flex;align-items:center;gap:9px;padding:11px 13px;margin:0 0 14px;border:1px solid rgba(224,195,132,.15);border-radius:12px;background:rgba(224,195,132,.045);color:#e5d4ad;font-size:10px}
+.assistant-location-note>span:first-child{font-size:15px;color:#e4c477}
+.assistant-location-note small{margin-left:auto;color:#9d927f;font-size:9px}
+.assistant-input-wrap{border-radius:16px;padding:12px}
+.assistant-input-wrap textarea{min-height:64px;font-size:13px;line-height:1.6}
+.assistant-controls{display:flex;align-items:center}
+.assistant-controls .primary-button{border-radius:11px}
+.assistant-disclaimer{padding-top:2px;font-size:9px}
+@media(max-width:560px){
+ .assistant-dialog{padding:20px 17px;border-radius:23px 23px 14px 14px}
+ .assistant-welcome{margin-top:23px}
+ .assistant-welcome h2{font-size:23px}
+ .assistant-examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .assistant-examples button{font-size:9px;padding:9px}
+ .assistant-location-note{gap:7px;padding:10px}
+ .assistant-location-note small{font-size:8px}
+}
