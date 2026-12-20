@@ -390,3 +390,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:560px){
  #popup-content .popup-shortcuts:has(.popup-shortcut:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* UNIVO communication and activity layouts */
+.popup-activity-list{display:grid;gap:10px;margin:18px 0}
+.popup-activity-item{display:flex;align-items:flex-start;gap:13px;padding:15px;border:1px solid rgba(220,190,130,.13);border-radius:15px;background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.popup-activity-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:rgba(205,170,110,.11);color:#e4c58e;font-size:17px}
+.popup-activity-item>div{min-width:0;display:grid;gap:4px}
+.popup-activity-item strong{font-size:14px;color:var(--text-primary,#f5f1e9)}
+.popup-activity-item p{margin:0;color:var(--text-secondary,#aaa39a);font-size:12px;line-height:1.55}
+.popup-activity-item small{font-size:9px;letter-spacing:1.2px;color:#c8a875;font-weight:700}
+.popup-activity-item:hover{border-color:rgba(220,190,130,.3);transform:translateY(-1px)}
+@media(max-width:560px){.popup-activity-list{gap:8px}.popup-activity-item{padding:12px;gap:10px}}
