@@ -14,7 +14,7 @@ type DiscoveryFilters = {
   offset?: string;
 };
 
-const supportedTypes = new Set(['product', 'service', 'business']);
+const supportedTypes = new Set(['product', 'service', 'business', 'people']);
 
 export function registerDiscoveryRoutes(app: FastifyInstance, database: DiscoveryQuery | null): void {
   app.get<{ Querystring: DiscoveryFilters }>('/api/v1/discover', async (request, reply) => {
@@ -85,6 +85,16 @@ export function registerDiscoveryRoutes(app: FastifyInstance, database: Discover
                NULL::char(3) AS currency, created_at
         FROM businesses
         WHERE status = 'published'
+        UNION ALL
+        SELECT p.user_id AS id, 'people'::text AS kind,
+               p.display_name AS title, p.bio AS description,
+               NULL::varchar(80) AS category_slug, p.country_code, p.city,
+               NULL::bigint AS price_minor, NULL::char(3) AS currency,
+               p.created_at
+        FROM profiles p
+        JOIN users u ON u.id = p.user_id
+        WHERE p.visibility = 'public' AND u.status = 'active'
+          AND p.display_name IS NOT NULL AND btrim(p.display_name) <> ''
       )
       SELECT id, kind, title, description, category_slug, country_code, city,
              price_minor, currency, created_at
