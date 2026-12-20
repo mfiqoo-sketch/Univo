@@ -17,7 +17,11 @@ This folder contains the first runnable backend shell. It is intentionally small
 ## Routes
 
 - `GET /api/v1/health` — confirms that the API process is running.
-- `GET /api/v1/ready` — currently returns HTTP 503 until a PostgreSQL adapter and real connectivity check are implemented.
+- `GET /api/v1/ready` — checks the configured PostgreSQL connection; returns HTTP 503 when the database is missing or unreachable.
+
+## Database foundation
+
+The initial schema is in `migrations/001_initial_schema.sql`. It has not been applied to a live database. Review `migrations/README.md` before applying it. Configure `DATABASE_URL` only in a private local/deployment environment; never commit real credentials.
 
 A successful health response does not mean the database or business features are ready.
 
