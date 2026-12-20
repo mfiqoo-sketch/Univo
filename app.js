@@ -158,7 +158,12 @@ function sendAssistantRequest(){
   const request=assistantInput.value.trim();
   if(!request){assistantInput.focus();voiceStatus.textContent='Please enter a request first.';return}
   assistantResponse.hidden=false;
-  assistantResponse.textContent='Your request: “'+request+'” — The assistant interface is ready. Live global search and AI responses will be connected in the next development stage.';
+  assistantResponse.textContent='Sending your request to UNIVO discovery…';
+  searchInput.value=request;
+  activeCategory='all';
+  cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
+  closeAssistant();
+  runSearch();
 }
 document.querySelector('#assistant-send').addEventListener('click',sendAssistantRequest);
 assistantInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAssistantRequest()}});
