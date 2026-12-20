@@ -6,7 +6,7 @@ UNIVO is a mobile-first platform concept designed to connect people, local busin
 
 ## Project status
 
-This repository contains the first frontend foundation and product blueprint. It is a prototype, not a live marketplace. Authentication, messaging, payments, delivery, AI automation, and external marketplace integrations are not connected yet.
+This repository contains an evolving frontend prototype and backend starter. It is not yet a live marketplace. The website currently demonstrates the interface with sample content; global search, AI search, user accounts, messaging, payments, delivery, and external marketplace integrations are not live.
 
 ## Product principles
 
@@ -30,13 +30,13 @@ This repository contains the first frontend foundation and product blueprint. It
 9. Trust, safety, moderation, and administration
 10. Pro plans and monetization
 
-## Current prototype
+## Current website
 
-Open `index.html` in a browser or deploy this repository as a static website. Current search, category filters, and navigation are frontend demonstrations using sample content only. No real orders or payments are processed.
+Open `index.html` in a browser or visit the GitHub Pages deployment. Search, category filters, assistant interactions, and navigation are currently frontend demonstrations using sample content only. The website is not yet connected to the backend API, and no real orders or payments are processed.
 
 ## Backend starter
 
-The initial Fastify API shell and local setup instructions are in [backend/README.md](backend/README.md). It currently exposes health/status routes only; PostgreSQL, authentication and business features are not connected.
+The Fastify API source and local setup instructions are in [backend/README.md](backend/README.md). Implemented route foundations include health/readiness checks, public categories, published listing and business discovery, authenticated business submission, and admin moderation. The database migrations have not been applied to a live database, no production backend is configured, and account activation remains incomplete. Therefore, database-backed routes are not yet available to website visitors.
 
 ## Project documentation
 
