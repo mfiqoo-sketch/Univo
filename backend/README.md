@@ -23,6 +23,7 @@ This folder contains the first runnable backend shell. It is intentionally small
 - `GET /api/v1/admin/businesses/pending` — lists pending business submissions for active admin accounts only.
 - `POST /api/v1/admin/businesses/{businessId}/review` — approves or rejects a pending profile; requires admin role and records a review audit event. Rejections require a reason.
 - `GET /api/v1/businesses` — returns published public business profile fields only; supports `q`, `category`, `country` (two-letter code), `city`, `limit` and `offset`. Search covers name, description, category and city. Private address/contact fields are not returned. Requires PostgreSQL and returns HTTP 503 if no database is configured.
+- `GET /api/v1/discover` — combines published products, services and businesses in one result stream; supports `q`, `type`, `category`, `country`, `city`, `limit` and `offset`. Private business addresses are excluded. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 - `GET /api/v1/listings` — returns published listings only. Supports optional `q` full-text-style substring matching across title, description, category and city, plus `type`, `category`, `country`, `city`, `limit` and `offset` filters. Search text is parameterized and limited to 120 characters. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 
 ## Database foundation
