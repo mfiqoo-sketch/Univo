@@ -1,5 +1,7 @@
 const searchInput=document.querySelector('#global-search');
 const searchButton=document.querySelector('#search-button');
+const countryFilter=document.querySelector('#country-filter');
+const cityFilter=document.querySelector('#city-filter');
 const cards=[...document.querySelectorAll('.category-card')];
 const listings=[...document.querySelectorAll('.listing-card')];
 const emptyState=document.querySelector('#empty-state');
@@ -23,7 +25,7 @@ cards.forEach(card=>card.addEventListener('click',()=>{
   activeCategory=card.dataset.category;
   const label=card.querySelector('strong').textContent;
   resultsTitle.textContent=activeCategory==='all'?'Explore what’s possible':label;
-  performDiscovery(searchInput.value.trim(),activeCategory);
+  performDiscovery(searchInput.value.trim(),activeCategory,countryFilter.value.trim(),cityFilter.value.trim());
 }));
 function categoryForKind(kind){
   if(kind==='product')return 'shopping';
@@ -62,12 +64,12 @@ function renderLiveResults(items){
   emptyState.hidden=items.length!==0;
   emptyState.textContent='No published results found. Try a different search.';
 }
-async function performDiscovery(query='',category='all'){
+async function performDiscovery(query='',category='all',country='',city=''){
   const apiBase=window.UNIVO_CONFIG?.API_BASE_URL?.trim();
   const typeMap={shopping:'product',services:'service',food:'business'};
   if(!apiBase){
     filterContent(category,query);
-    notify('Preview mode: live category search will activate when the API is hosted.');
+    notify(country||city?'Location filters are ready; live location search needs the hosted API.':'Preview mode: live category search will activate when the API is hosted.');
     return;
   }
   searchButton.disabled=true;
@@ -93,10 +95,13 @@ async function performDiscovery(query='',category='all'){
 }
 function runSearch(){
   const query=searchInput.value.trim();
-  if(!query){notify('Type what you are looking for.');searchInput.focus();return}
+  const country=countryFilter.value.trim();
+  const city=cityFilter.value.trim();
+  if(!query&&!country&&!city){notify('Enter a search word, country code or city.');searchInput.focus();return}
+  if(country&&!/^[a-zA-Z]{2}$/.test(country)){notify('Use a two-letter country code, such as PK.');countryFilter.focus();return}
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category===activeCategory));
-  resultsTitle.textContent='Search results: '+query;
-  performDiscovery(query,activeCategory);
+  resultsTitle.textContent=query?'Search results: '+query:'Explore '+[city,country.toUpperCase()].filter(Boolean).join(', ');
+  performDiscovery(query,activeCategory,country,city);
 }
 searchButton.addEventListener('click',runSearch);
 searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
