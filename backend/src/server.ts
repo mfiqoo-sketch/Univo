@@ -1,6 +1,6 @@
 import Fastify from 'fastify';
 import { config } from './config.js';
-import { checkDatabase, closeDatabase } from './db.js';
+import { checkDatabase, closeDatabase, pool } from './db.js';
 import { registerAuthRoutes } from './auth.js';
 import { registerCatalogRoutes } from './catalog.js';
 import { registerListingRoutes } from './listings.js';
