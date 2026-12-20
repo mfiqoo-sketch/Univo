@@ -1,6 +1,6 @@
 # Database migrations
 
-Apply these PostgreSQL migrations in numeric order, after reviewing the target environment and taking a verified backup:
+Apply these PostgreSQL migrations in numeric order, after reviewing the target environment and taking a verified backup. The repository includes a migration runner: set `DATABASE_URL` in a private environment, install the root dependencies, then run `npm run db:migrate`. The runner acquires a PostgreSQL advisory lock, applies each numbered SQL file in its own transaction, records its SHA-256 checksum in `univo_schema_migrations`, skips already-applied files, and stops if an applied migration has been edited. It never prints the connection string. Review the SQL and confirm the target database before running it:
 
 1. `001_initial_schema.sql` — accounts, profiles, businesses, listings and order foundations.
 2. `002_user_sessions.sql` — hashed login sessions.
