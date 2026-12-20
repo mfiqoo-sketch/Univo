@@ -40,7 +40,7 @@ if (/key: DATABASE_URL/.test(renderConfig)) {
 }
 
 const serviceWorker = await readFile('service-worker.js', 'utf8');
-if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v6['"]/.test(serviceWorker)) {
+if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v7['"]/.test(serviceWorker)) {
   console.error('service-worker.js must use the current app-shell cache version.');
   process.exitCode = 1;
 }
@@ -113,6 +113,8 @@ for (const feature of [
   "resetSearchButton.addEventListener('click'",
   "params.set('country',country.toUpperCase())",
   "params.set('city',city)",
+  "countryFilter.addEventListener('keydown'",
+  "cityFilter.addEventListener('keydown'",
   "offset:String(discoveryOffset)",
   "pagination?.has_more===true",
   "renderLiveResults(items,append)",
