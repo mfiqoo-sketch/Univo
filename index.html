@@ -10,14 +10,14 @@
   <link rel="icon" href="assets/univo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="UNIVO home">
         <span class="brand-mark">U</span><span>UNIVO</span>
       </a>
       <div class="top-actions">
-        <button class="icon-button" type="button" aria-label="Notifications" title="Notifications">♧</button>
+        <button class="icon-button ai-header-button" type="button" id="open-ai" aria-label="Open UNIVO AI assistant" title="UNIVO AI">✦</button>
         <button class="avatar" type="button" aria-label="Profile">G</button>
       </div>
     </header>
@@ -91,6 +91,17 @@
       </section>
     </main>
 
+    <section class="assistant-panel" id="assistant-panel" aria-labelledby="assistant-title" hidden>
+      <div class="assistant-backdrop" id="assistant-backdrop"></div>
+      <div class="assistant-dialog" role="dialog" aria-modal="true" aria-labelledby="assistant-title">
+        <div class="assistant-head"><div class="assistant-brand"><span class="assistant-symbol">✦</span><div><strong id="assistant-title">UNIVO AI</strong><small>Your world, one smart search away</small></div></div><button type="button" class="close-assistant" id="close-ai" aria-label="Close assistant">×</button></div>
+        <div class="assistant-welcome"><span class="eyebrow">SMART ASSISTANT</span><h2>What can I help you find?</h2><p>Ask in your own words. Search for people, products, businesses or services around the world.</p></div>
+        <div class="assistant-examples"><button type="button" data-prompt="Find a phone repair service near me">Phone repair near me</button><button type="button" data-prompt="Find solar technicians in Karachi">Solar technicians</button><button type="button" data-prompt="Find affordable laptops in Pakistan">Affordable laptops</button></div>
+        <div class="assistant-input-wrap"><textarea id="assistant-input" rows="2" placeholder="Type your request..." aria-label="Ask UNIVO AI"></textarea><div class="assistant-controls"><button type="button" id="voice-button" class="voice-button" aria-label="Use voice input" title="Voice input">🎙</button><span id="voice-status">Text or voice</span><button type="button" id="assistant-send" class="primary-button">Ask UNIVO <span>↗</span></button></div></div>
+        <p class="assistant-disclaimer">Early preview · Live global AI search is not connected yet.</p>
+        <div id="assistant-response" class="assistant-response" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
     <nav class="bottom-nav" aria-label="Main navigation">
       <a class="nav-item selected" href="#top"><span>⌂</span>Home</a>
       <a class="nav-item" href="#category-grid"><span>⌕</span>Explore</a>
