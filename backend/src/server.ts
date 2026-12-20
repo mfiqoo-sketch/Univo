@@ -13,9 +13,11 @@ const app = Fastify({
 registerAuthRoutes(app);
 registerCatalogRoutes(app);
 
-const listingDatabase = pool
+const databasePool = pool;
+const listingDatabase = databasePool
   ? {
-      query: async (sql: string, values: unknown[]) => pool.query(sql, values),
+      query: async (sql: string, values: unknown[]) =>
+        databasePool.query(sql, values),
     }
   : null;
 
