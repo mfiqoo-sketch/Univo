@@ -12,10 +12,11 @@
     "start:api": "node backend/dist/server.js",
     "check:frontend": "node --check app.js",
     "check:project": "node scripts/check-project.mjs",
-    "check": "npm run check:frontend && npm run check:project && npm run check:migrations && npm run build:api && npm run test:catalog && npm run test:listings",
+    "check": "npm run check:frontend && npm run check:project && npm run check:migrations && npm run build:api && npm run test:catalog && npm run test:listings && npm run test:businesses",
     "check:migrations": "node scripts/check-migrations.mjs",
     "test:catalog": "node scripts/test-catalog.mjs",
-    "test:listings": "node scripts/test-listings.mjs"
+    "test:listings": "node scripts/test-listings.mjs",
+    "test:businesses": "node scripts/test-businesses.mjs"
   },
   "dependencies": {
     "fastify": "5.2.1",
