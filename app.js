@@ -65,7 +65,7 @@ function renderLiveResults(items,append=false){
     article.append(art,info);
     grid.append(article);
   }
-  emptyState.hidden=items.length!==0;
+  emptyState.hidden=grid.children.length!==0;
   emptyState.textContent='No published results found. Try a different search.';
 }
 async function performDiscovery(query='',category='all',country='',city='',append=false){
@@ -77,7 +77,7 @@ async function performDiscovery(query='',category='all',country='',city='',appen
     notify(country||city?'Location filters are ready; live location search needs the hosted API.':'Preview mode: live category search will activate when the API is hosted.');
     return;
   }
-  if(!append){discoveryOffset=0;lastDiscovery={query,category,country,city};}
+  if(!append){discoveryOffset=0;lastDiscovery={query,category,country,city};loadMoreButton.hidden=true;}
   loadMoreButton.disabled=true;
   if(!append){searchButton.disabled=true;searchButton.textContent='Searching…';}
   loadMoreButton.textContent='Loading…';
