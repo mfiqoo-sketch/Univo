@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: univo-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:api
+    startCommand: npm run start:api
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_LEVEL
+        value: info
+      - key: AUTH_ENABLED
+        value: "false"
+      - key: SESSION_COOKIE_NAME
+        value: univo_session
+      - key: SESSION_TTL_DAYS
+        value: "7"
+      - key: DATABASE_URL
+        sync: false
