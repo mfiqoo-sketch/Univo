@@ -19,5 +19,3 @@ services:
         value: univo_session
       - key: SESSION_TTL_DAYS
         value: "7"
-      - key: DATABASE_URL
-        sync: false
