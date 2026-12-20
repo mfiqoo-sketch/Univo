@@ -164,7 +164,7 @@ function sendAssistantRequest(){
   activeCategory='all';
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
   const intent=request.toLowerCase();
-  const type=/\\b(product|products|item|items|buy|shopping)\\b/.test(intent)?'product':/\\b(service|services|repair|repairing|professional|professionals)\\b/.test(intent)?'service':/\\b(business|businesses|shop|shops|company|companies)\\b/.test(intent)?'business':'';
+  const type=/\b(product|products|item|items|buy|shopping)\b/.test(intent)?'product':/\b(service|services|repair|repairing|professional|professionals)\b/.test(intent)?'service':/\b(business|businesses|shop|shops|company|companies)\b/.test(intent)?'business':'';
   resultsTitle.textContent='UNIVO discovery: '+request;
   closeAssistant();
   runSearch(type);
