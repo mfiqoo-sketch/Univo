@@ -1,0 +1,61 @@
+import { access, readFile } from 'node:fs/promises';
+
+const requiredFiles = [
+  'index.html',
+  'styles.css',
+  'app.js',
+  'manifest.webmanifest',
+  'service-worker.js',
+  'assets/univo-mark.svg',
+];
+
+for (const file of requiredFiles) {
+  try {
+    await access(file);
+  } catch {
+    console.error(`Missing required project file: ${file}`);
+    process.exitCode = 1;
+  }
+}
+
+const html = await readFile('index.html', 'utf8');
+const manifestText = await readFile('manifest.webmanifest', 'utf8');
+
+let manifest;
+try {
+  manifest = JSON.parse(manifestText);
+} catch (error) {
+  console.error('manifest.webmanifest is not valid JSON:', error.message);
+  process.exit(1);
+}
+
+const requiredReferences = [
+  'styles.css',
+  'app.js',
+  'manifest.webmanifest',
+];
+
+for (const reference of requiredReferences) {
+  if (!html.includes(reference)) {
+    console.error(`index.html does not reference ${reference}`);
+    process.exitCode = 1;
+  }
+}
+
+for (const field of ['name', 'short_name', 'start_url', 'display', 'icons']) {
+  if (!(field in manifest)) {
+    console.error(`manifest.webmanifest is missing required field: ${field}`);
+    process.exitCode = 1;
+  }
+}
+
+if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
+  console.error('manifest.webmanifest must define at least one icon.');
+  process.exitCode = 1;
+}
+
+if (process.exitCode) {
+  console.error('UNIVO project checks failed.');
+} else {
+  console.log('UNIVO project checks passed.');
+}
