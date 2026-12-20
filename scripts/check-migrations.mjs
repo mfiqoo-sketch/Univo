@@ -46,7 +46,7 @@ for (const forbidden of ['card_number', 'cvv', 'private_key', 'secret_key']) {
 }
 
 const moderation = contents.get('004_business_moderation.sql') ?? '';
-if (/role\\s+TEXT[^;]*DEFAULT\\s+'admin'/i.test(moderation)) {
+if (/role\s+TEXT[^;]*DEFAULT\s+'admin'/i.test(moderation)) {
   console.error('Migration must never grant admin role by default.');
   failed = true;
 }
