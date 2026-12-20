@@ -1,16 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 
-type BusinessRow = {
-  id: string;
-  name: string;
-  description: string | null;
-  category_slug: string | null;
-  country_code: string | null;
-  city: string | null;
-  created_at: Date | string;
-};
-
 type BusinessQuery = {
   query: (sql: string, values: unknown[]) => Promise<{ rows: any[] }>;
 };
@@ -32,6 +22,11 @@ type CreateBusinessBody = {
   city?: string;
 };
 
+type ReviewBody = {
+  decision?: 'approve' | 'reject';
+  reason?: string;
+};
+
 function readSessionCookie(cookieHeader: string | undefined): string | undefined {
   if (!cookieHeader) return undefined;
   for (const part of cookieHeader.split(';')) {
@@ -41,29 +36,30 @@ function readSessionCookie(cookieHeader: string | undefined): string | undefined
   return undefined;
 }
 
+async function getSession(database: BusinessQuery, cookieHeader: string | undefined) {
+  const token = readSessionCookie(cookieHeader);
+  if (!token || token.length > 256) return null;
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  const result = await database.query(
+    `SELECT s.user_id, u.role
+     FROM user_sessions s
+     JOIN users u ON u.id = s.user_id
+     WHERE s.token_hash = $1 AND s.revoked_at IS NULL
+       AND s.expires_at > now() AND u.status = 'active'
+     LIMIT 1`,
+    [tokenHash],
+  );
+  return result.rows[0] ?? null;
+}
+
 export function registerBusinessRoutes(app: FastifyInstance, database: BusinessQuery | null): void {
   app.post<{ Body: CreateBusinessBody }>('/api/v1/businesses', async (request, reply) => {
     if (!database) {
       return reply.code(503).send({ error: { code: 'DATABASE_NOT_READY', message: 'Business profiles are temporarily unavailable.' } });
     }
 
-    const token = readSessionCookie(request.headers.cookie);
-    if (!token || token.length > 256) {
-      return reply.code(401).send({ error: { code: 'AUTH_REQUIRED', message: 'Sign in with an active account to create a business profile.' } });
-    }
-
-    const tokenHash = createHash('sha256').update(token).digest('hex');
-    const session = await database.query(
-      `SELECT s.user_id
-       FROM user_sessions s
-       JOIN users u ON u.id = s.user_id
-       WHERE s.token_hash = $1 AND s.revoked_at IS NULL
-         AND s.expires_at > now() AND u.status = 'active'
-       LIMIT 1`,
-      [tokenHash],
-    );
-    const ownerId = session.rows[0]?.user_id as string | undefined;
-    if (!ownerId) {
+    const session = await getSession(database, request.headers.cookie);
+    if (!session) {
       return reply.code(401).send({ error: { code: 'AUTH_REQUIRED', message: 'Sign in with an active account to create a business profile.' } });
     }
 
@@ -87,10 +83,75 @@ export function registerBusinessRoutes(app: FastifyInstance, database: BusinessQ
       `INSERT INTO businesses (owner_user_id, name, description, category_slug, country_code, city, status)
        VALUES ($1, $2, $3, $4, $5, $6, 'pending_review')
        RETURNING id, name, description, category_slug, country_code, city, status, created_at`,
-      [ownerId, name, description || null, category || null, country || null, city || null],
+      [session.user_id, name, description || null, category || null, country || null, city || null],
     );
     reply.header('Cache-Control', 'no-store');
     return reply.code(201).send({ data: { business: created.rows[0] } });
+  });
+
+  app.get('/api/v1/admin/businesses/pending', async (request, reply) => {
+    if (!database) {
+      return reply.code(503).send({ error: { code: 'DATABASE_NOT_READY', message: 'Business moderation is temporarily unavailable.' } });
+    }
+    const session = await getSession(database, request.headers.cookie);
+    if (!session) {
+      return reply.code(401).send({ error: { code: 'AUTH_REQUIRED', message: 'Sign in is required.' } });
+    }
+    if (session.role !== 'admin') {
+      return reply.code(403).send({ error: { code: 'ADMIN_REQUIRED', message: 'Administrator permission is required.' } });
+    }
+    const result = await database.query(
+      `SELECT id, name, description, category_slug, country_code, city, created_at
+       FROM businesses WHERE status = 'pending_review'
+       ORDER BY created_at ASC, id ASC LIMIT 100`,
+      [],
+    );
+    reply.header('Cache-Control', 'no-store');
+    return reply.send({ data: { items: result.rows } });
+  });
+
+  app.post<{ Params: { businessId: string }; Body: ReviewBody }>('/api/v1/admin/businesses/:businessId/review', async (request, reply) => {
+    if (!database) {
+      return reply.code(503).send({ error: { code: 'DATABASE_NOT_READY', message: 'Business moderation is temporarily unavailable.' } });
+    }
+    const session = await getSession(database, request.headers.cookie);
+    if (!session) {
+      return reply.code(401).send({ error: { code: 'AUTH_REQUIRED', message: 'Sign in is required.' } });
+    }
+    if (session.role !== 'admin') {
+      return reply.code(403).send({ error: { code: 'ADMIN_REQUIRED', message: 'Administrator permission is required.' } });
+    }
+
+    const { businessId } = request.params;
+    const decision = request.body?.decision;
+    const reason = typeof request.body?.reason === 'string' ? request.body.reason.trim() : '';
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(businessId) ||
+        (decision !== 'approve' && decision !== 'reject') || reason.length > 500 ||
+        (decision === 'reject' && reason.length < 3)) {
+      return reply.code(400).send({ error: { code: 'VALIDATION_ERROR', message: 'Provide a valid business ID, decision and rejection reason.' } });
+    }
+
+    const nextStatus = decision === 'approve' ? 'published' : 'rejected';
+    const reviewed = await database.query(
+      `WITH changed AS (
+         UPDATE businesses
+         SET status = $1, updated_at = now()
+         WHERE id = $2 AND status = 'pending_review'
+         RETURNING id, name, status
+       ), audit AS (
+         INSERT INTO business_reviews (business_id, reviewer_user_id, decision, reason)
+         SELECT id, $3, $4, NULLIF($5, '') FROM changed
+         RETURNING business_id
+       )
+       SELECT changed.id, changed.name, changed.status
+       FROM changed JOIN audit ON audit.business_id = changed.id`,
+      [nextStatus, businessId, session.user_id, decision, reason],
+    );
+    if (!reviewed.rows[0]) {
+      return reply.code(404).send({ error: { code: 'BUSINESS_NOT_PENDING', message: 'Business profile was not found or is no longer awaiting review.' } });
+    }
+    reply.header('Cache-Control', 'no-store');
+    return reply.send({ data: { business: reviewed.rows[0] } });
   });
 
   app.get<{ Querystring: BusinessFilters }>('/api/v1/businesses', async (request, reply) => {
