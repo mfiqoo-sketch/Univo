@@ -1,4 +1,4 @@
-const CACHE_NAME='univo-shell-v6';
+const CACHE_NAME='univo-shell-v7';
 const APP_SHELL=['./','./index.html','./styles.css','./app.js','./assets/univo-config.js','./manifest.webmanifest','./assets/univo-mark.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key))))));
