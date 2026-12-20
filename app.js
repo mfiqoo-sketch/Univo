@@ -44,7 +44,7 @@ function renderLiveResults(items,append=false){
   for(const item of items){
     const article=document.createElement('article');
     article.className='listing-card';
-    article.dataset.category=categoryForKind(item.kind);
+    article.dataset.category=item.category_slug||categoryForKind(item.kind);
     const art=document.createElement('div');
     art.className='listing-art '+(item.kind==='product'?'shop-art':item.kind==='service'?'service-art':'food-art');
     const kind=document.createElement('span');
