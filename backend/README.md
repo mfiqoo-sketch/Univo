@@ -20,6 +20,8 @@ This folder contains the first runnable backend shell. It is intentionally small
 - `GET /api/v1/ready` — checks the configured PostgreSQL connection; returns HTTP 503 when the database is missing or unreachable.
 - `GET /api/v1/categories` — returns the initial public category taxonomy. Optional `kind` filter: `product`, `service`, `business`, `people`, or `opportunity`. Invalid filters return HTTP 400. This route does not require PostgreSQL.
 - `POST /api/v1/businesses` — creates an authenticated business profile submission in `pending_review` status; requires a valid session belonging to an active account. It never publishes a profile automatically.
+- `GET /api/v1/admin/businesses/pending` — lists pending business submissions for active admin accounts only.
+- `POST /api/v1/admin/businesses/{businessId}/review` — approves or rejects a pending profile; requires admin role and records a review audit event. Rejections require a reason.
 - `GET /api/v1/businesses` — returns published public business profile fields only; supports `q`, `category`, `country` (two-letter code), `city`, `limit` and `offset`. Search covers name, description, category and city. Private address/contact fields are not returned. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 - `GET /api/v1/listings` — returns published listings only. Supports optional `q` full-text-style substring matching across title, description, category and city, plus `type`, `category`, `country`, `city`, `limit` and `offset` filters. Search text is parameterized and limited to 120 characters. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 
@@ -39,4 +41,4 @@ A successful health response does not mean the database or business features are
 
 Initial register, login and logout routes are scaffolded in `src/auth.ts`. They remain disabled by default (`AUTH_ENABLED=false`). Registration stores a scrypt password hash and creates a pending account; login is restricted to active accounts. Contact verification, activation workflow, rate limiting, session identity middleware, password recovery and production security review are not implemented. Do not enable these routes on a public deployment yet.
 
-The session migration is `migrations/002_user_sessions.sql`. Apply it only after migration 001 and a reviewed backup.
+The session migration is `migrations/002_user_sessions.sql`. Business moderation uses `migrations/004_business_moderation.sql`, which adds explicit admin roles and a review audit table. Apply migrations in numeric order after a reviewed backup. New accounts default to the ordinary `user` role; grant `admin` only through a trusted private database operation documented in `migrations/README.md`.
