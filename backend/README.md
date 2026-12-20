@@ -19,6 +19,7 @@ This folder contains the first runnable backend shell. It is intentionally small
 - `GET /api/v1/health` — confirms that the API process is running.
 - `GET /api/v1/ready` — checks the configured PostgreSQL connection; returns HTTP 503 when the database is missing or unreachable.
 - `GET /api/v1/categories` — returns the initial public category taxonomy. Optional `kind` filter: `product`, `service`, `business`, `people`, or `opportunity`. Invalid filters return HTTP 400. This route does not require PostgreSQL.
+- `GET /api/v1/businesses` — returns published public business profile fields only; supports `q`, `category`, `country` (two-letter code), `city`, `limit` and `offset`. Search covers name, description, category and city. Private address/contact fields are not returned. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 - `GET /api/v1/listings` — returns published listings only. Supports optional `q` full-text-style substring matching across title, description, category and city, plus `type`, `category`, `country`, `city`, `limit` and `offset` filters. Search text is parameterized and limited to 120 characters. Requires PostgreSQL and returns HTTP 503 if no database is configured.
 
 ## Database foundation
@@ -31,7 +32,7 @@ A successful health response does not mean the database or business features are
 
 - Never commit `.env`, database passwords, API keys or provider secrets.
 - Do not connect real payments or customer data to this starter.
-- Authentication, authorization, database migrations, rate limiting, audit events and production deployment are future tasks. Catalog and listings route tests run as part of `npm run check`.
+- Authentication, authorization, database migrations, rate limiting, audit events and production deployment are future tasks. Catalog, listings and business discovery route tests run as part of `npm run check`.
 
 ## Authentication foundation
 
