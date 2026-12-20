@@ -175,3 +175,11 @@ h1 span{
 .load-more-button{border:1px solid rgba(224,195,132,.42);border-radius:12px;padding:12px 22px;background:linear-gradient(120deg,#292319,#171512);color:#ead5a4;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
 .load-more-button:hover{border-color:#e6c477;background:#302719}
 .load-more-button:disabled{opacity:.55;cursor:wait}
+
+
+/* Search filter reset control */
+.search-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 38px}
+.search-tools .search-hint{margin:10px 0 0}
+.reset-search-button{flex-shrink:0;border:1px solid rgba(224,195,132,.3);border-radius:10px;padding:8px 12px;background:#1b1915;color:#e5d3a8;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
+.reset-search-button:hover{border-color:#e6c477;background:#302719}
+@media(max-width:560px){.search-tools{margin-bottom:30px}.search-tools .search-hint{font-size:10px;max-width:68%}.reset-search-button{padding:8px 9px}}
