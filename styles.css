@@ -146,3 +146,16 @@ h1 span{
   border-color:rgba(224,195,132,.2);
   background:rgba(224,195,132,.055)
 }
+
+
+/* Final palette consistency for navigation and secondary controls */
+.icon-button{
+  background:#211d17;
+  border-color:rgba(224,195,132,.24);
+  color:#ead8ad
+}
+.nav-item{color:#a79d8b}
+.nav-item.selected{color:#e6c477}
+@media(max-width:560px){
+  .bottom-nav{background:rgba(17,16,14,.96);border-top-color:rgba(224,195,132,.2)}
+}
