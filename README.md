@@ -34,6 +34,10 @@ This repository contains the first frontend foundation and product blueprint. It
 
 Open `index.html` in a browser or deploy this repository as a static website. Current search, category filters, and navigation are frontend demonstrations using sample content only. No real orders or payments are processed.
 
+## Backend starter
+
+The initial Fastify API shell and local setup instructions are in [backend/README.md](backend/README.md). It currently exposes health/status routes only; PostgreSQL, authentication and business features are not connected.
+
 ## Project documentation
 
 - [Product blueprint](docs/PRODUCT_BLUEPRINT.md)
