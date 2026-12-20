@@ -17,19 +17,19 @@ This folder contains the first runnable backend shell. It is intentionally small
 ## Routes
 
 - `GET /api/v1/health` — confirms that the API process is running.
-- `GET /api/v1/ready` — checks the configured PostgreSQL connection; returns HTTP 503 when the database is missing or unreachable.
+- `GET /api/v1/ready` — checks the configured PostgreSQL connection; returns HTTP 503 when the database is missing or unreachable.\n- `GET /api/v1/categories` — returns the initial public category taxonomy. Optional `kind` filter: `product`, `service`, `business`, `people`, or `opportunity`. Invalid filters return HTTP 400. This route does not require PostgreSQL.
 
 ## Database foundation
 
 The initial schema is in `migrations/001_initial_schema.sql`. It has not been applied to a live database. Review `migrations/README.md` before applying it. Configure `DATABASE_URL` only in a private local/deployment environment; never commit real credentials.
 
-A successful health response does not mean the database or business features are ready.
+A successful health response does not mean the database or business features are ready. The categories route is a small live API feature; listings, search and marketplace records are not connected yet.
 
 ## Safety
 
 - Never commit `.env`, database passwords, API keys or provider secrets.
 - Do not connect real payments or customer data to this starter.
-- Authentication, authorization, database migrations, rate limiting, audit events and production deployment are future tasks.
+- Authentication, authorization, database migrations, rate limiting, audit events and production deployment are future tasks. Catalog route tests run as part of `npm run check`.
 
 
 ## Authentication foundation
