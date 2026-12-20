@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate static prototype
+    name: Validate frontend and API
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,8 +23,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check JavaScript syntax
-        run: node --check app.js
+      - name: Install dependencies
+        run: npm install
 
-      - name: Validate project files and manifest
-        run: node scripts/check-project.mjs
+      - name: Run project checks and compile API
+        run: npm run check
