@@ -2,6 +2,10 @@ const searchInput=document.querySelector('#global-search');
 const searchButton=document.querySelector('#search-button');
 const countryFilter=document.querySelector('#country-filter');
 const cityFilter=document.querySelector('#city-filter');
+const loadMoreButton=document.querySelector('#load-more');
+let discoveryOffset=0;
+let discoveryHasMore=false;
+let lastDiscovery={query:'',category:'all',country:'',city:''};
 const cards=[...document.querySelectorAll('.category-card')];
 const listings=[...document.querySelectorAll('.listing-card')];
 const emptyState=document.querySelector('#empty-state');
@@ -32,9 +36,9 @@ function categoryForKind(kind){
   if(kind==='service')return 'services';
   return 'food';
 }
-function renderLiveResults(items){
+function renderLiveResults(items,append=false){
   const grid=document.querySelector('#listing-grid');
-  grid.replaceChildren();
+  if(!append)grid.replaceChildren();
   for(const item of items){
     const article=document.createElement('article');
     article.className='listing-card';
@@ -64,18 +68,21 @@ function renderLiveResults(items){
   emptyState.hidden=items.length!==0;
   emptyState.textContent='No published results found. Try a different search.';
 }
-async function performDiscovery(query='',category='all',country='',city=''){
+async function performDiscovery(query='',category='all',country='',city='',append=false){
   const apiBase=window.UNIVO_CONFIG?.API_BASE_URL?.trim();
   const typeMap={shopping:'product',services:'service',food:'business'};
   if(!apiBase){
+    discoveryOffset=0;discoveryHasMore=false;loadMoreButton.hidden=true;
     filterContent(category,query);
     notify(country||city?'Location filters are ready; live location search needs the hosted API.':'Preview mode: live category search will activate when the API is hosted.');
     return;
   }
-  searchButton.disabled=true;
-  searchButton.textContent='Searching…';
+  if(!append){discoveryOffset=0;lastDiscovery={query,category,country,city};}
+  loadMoreButton.disabled=true;
+  if(!append){searchButton.disabled=true;searchButton.textContent='Searching…';}
+  loadMoreButton.textContent='Loading…';
   try{
-    const params=new URLSearchParams({limit:'20'});
+    const params=new URLSearchParams({limit:'20',offset:String(discoveryOffset)});
     if(query)params.set('q',query);
     if(typeMap[category])params.set('type',typeMap[category]);
     if(category==='vehicles'||category==='property')params.set('category',category);
@@ -86,13 +93,20 @@ async function performDiscovery(query='',category='all',country='',city=''){
     if(!response.ok)throw new Error(response.status===503?'The discovery database is not ready yet.':'Global search is temporarily unavailable.');
     const payload=await response.json();
     const items=Array.isArray(payload?.data?.items)?payload.data.items:[];
-    renderLiveResults(items);
-    notify(items.length?'Found '+items.length+' published results.':'No published results found.');
+    renderLiveResults(items,append);
+    discoveryOffset+=items.length;
+    discoveryHasMore=payload?.data?.pagination?.has_more===true;
+    loadMoreButton.hidden=!discoveryHasMore;
+    loadMoreButton.textContent='Load more results';
+    notify(items.length?(append?'More results loaded.':'Found '+items.length+' published results.'):'No published results found.');
   }catch(error){
     notify(error.message||'Could not connect to global search.');
+    if(append)loadMoreButton.hidden=false;
   }finally{
     searchButton.disabled=false;
     searchButton.textContent='Search';
+    loadMoreButton.disabled=false;
+    if(loadMoreButton.textContent==='Loading…')loadMoreButton.textContent='Load more results';
   }
 }
 function runSearch(){
@@ -105,6 +119,7 @@ function runSearch(){
   resultsTitle.textContent=query?'Search results: '+query:'Explore '+[city,country.toUpperCase()].filter(Boolean).join(', ');
   performDiscovery(query,activeCategory,country,city);
 }
+loadMoreButton.addEventListener('click',()=>performDiscovery(lastDiscovery.query,lastDiscovery.category,lastDiscovery.country,lastDiscovery.city,true));
 searchButton.addEventListener('click',runSearch);
 searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
 document.querySelector('#coming-soon').addEventListener('click',()=>notify('UNIVO Connect is planned for a future release.'));
