@@ -40,7 +40,7 @@ if (/key: DATABASE_URL/.test(renderConfig)) {
 }
 
 const serviceWorker = await readFile('service-worker.js', 'utf8');
-if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v9['"]/.test(serviceWorker)) {
+if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v10['"]/.test(serviceWorker)) {
   console.error('service-worker.js must use the current app-shell cache version.');
   process.exitCode = 1;
 }
@@ -119,6 +119,7 @@ for (const feature of [
   "offset:String(discoveryOffset)",
   "pagination?.has_more===true",
   "renderLiveResults(items,append)",
+  "article.dataset.category=item.category_slug||categoryForKind(item.kind)",
 ]) {
   if (!app.includes(feature)) {
     console.error(`UNIVO AI interaction check is missing ${feature}`);
