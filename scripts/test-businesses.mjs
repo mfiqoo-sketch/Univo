@@ -52,7 +52,7 @@ try {
   assert.equal(response.json().data.items[0].name, 'Karachi Solar Services');
   assert.ok(!Object.hasOwn(response.json().data.items[0], 'public_address'));
   assert.match(capturedSql, /status = 'published'/);
-  assert.match(capturedSql, /name ILIKE \\$4/);
+  assert.match(capturedSql, /name ILIKE \$4/);
   assert.ok(!capturedSql.includes('Karachi'));
   assert.deepEqual(capturedValues, ['services', 'PK', 'Karachi', '%solar%', 10, 0]);
 
