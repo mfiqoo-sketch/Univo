@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 
 type BusinessRow = {
@@ -11,7 +12,7 @@ type BusinessRow = {
 };
 
 type BusinessQuery = {
-  query: (sql: string, values: unknown[]) => Promise<{ rows: BusinessRow[] }>;
+  query: (sql: string, values: unknown[]) => Promise<{ rows: any[] }>;
 };
 
 type BusinessFilters = {
@@ -23,7 +24,75 @@ type BusinessFilters = {
   offset?: string;
 };
 
+type CreateBusinessBody = {
+  name?: string;
+  description?: string;
+  category?: string;
+  country?: string;
+  city?: string;
+};
+
+function readSessionCookie(cookieHeader: string | undefined): string | undefined {
+  if (!cookieHeader) return undefined;
+  for (const part of cookieHeader.split(';')) {
+    const [key, ...value] = part.trim().split('=');
+    if (key === 'univo_session') return decodeURIComponent(value.join('='));
+  }
+  return undefined;
+}
+
 export function registerBusinessRoutes(app: FastifyInstance, database: BusinessQuery | null): void {
+  app.post<{ Body: CreateBusinessBody }>('/api/v1/businesses', async (request, reply) => {
+    if (!database) {
+      return reply.code(503).send({ error: { code: 'DATABASE_NOT_READY', message: 'Business profiles are temporarily unavailable.' } });
+    }
+
+    const token = readSessionCookie(request.headers.cookie);
+    if (!token || token.length > 256) {
+      return reply.code(401).send({ error: { code: 'AUTH_REQUIRED', message: 'Sign in with an active account to create a business profile.' } });
+    }
+
+    const tokenHash = createHash('sha256').update(token).digest('hex');
+    const session = await database.query(
+      `SELECT s.user_id
+       FROM user_sessions s
+       JOIN users u ON u.id = s.user_id
+       WHERE s.token_hash = $1 AND s.revoked_at IS NULL
+         AND s.expires_at > now() AND u.status = 'active'
+       LIMIT 1`,
+      [tokenHash],
+    );
+    const ownerId = session.rows[0]?.user_id as string | undefined;
+    if (!ownerId) {
+      return reply.code(401).send({ error: { code: 'AUTH_REQUIRED', message: 'Sign in with an active account to create a business profile.' } });
+    }
+
+    const name = typeof request.body?.name === 'string' ? request.body.name.trim() : '';
+    const description = typeof request.body?.description === 'string' ? request.body.description.trim() : '';
+    const category = typeof request.body?.category === 'string' ? request.body.category.trim().toLowerCase() : '';
+    const country = typeof request.body?.country === 'string' ? request.body.country.trim().toUpperCase() : '';
+    const city = typeof request.body?.city === 'string' ? request.body.city.trim() : '';
+
+    if (
+      name.length < 2 || name.length > 160 ||
+      description.length > 2000 ||
+      (category && !/^[a-z0-9-]{1,80}$/.test(category)) ||
+      (country && !/^[A-Z]{2}$/.test(country)) ||
+      city.length > 100 || /[<>]/.test(city)
+    ) {
+      return reply.code(400).send({ error: { code: 'VALIDATION_ERROR', message: 'Provide a valid business name and supported profile details.' } });
+    }
+
+    const created = await database.query(
+      `INSERT INTO businesses (owner_user_id, name, description, category_slug, country_code, city, status)
+       VALUES ($1, $2, $3, $4, $5, $6, 'pending_review')
+       RETURNING id, name, description, category_slug, country_code, city, status, created_at`,
+      [ownerId, name, description || null, category || null, country || null, city || null],
+    );
+    reply.header('Cache-Control', 'no-store');
+    return reply.code(201).send({ data: { business: created.rows[0] } });
+  });
+
   app.get<{ Querystring: BusinessFilters }>('/api/v1/businesses', async (request, reply) => {
     if (!database) {
       return reply.code(503).send({
