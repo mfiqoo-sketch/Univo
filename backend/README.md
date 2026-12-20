@@ -27,7 +27,7 @@ This folder contains the first runnable backend shell. It is intentionally small
 
 ## Database foundation
 
-The initial schema is in `migrations/001_initial_schema.sql`. It has not been applied to a live database. Review `migrations/README.md` before applying it. Configure `DATABASE_URL` only in a private local/deployment environment; never commit real credentials.
+The initial schema is in `migrations/001_initial_schema.sql`. It has not been applied to a live database. Review `migrations/README.md` before applying it. A guarded migration runner is available as `npm run db:migrate`; it applies numbered migrations in order with per-file transactions, a PostgreSQL advisory lock and checksum tracking. Configure `DATABASE_URL` only in a private local/deployment environment; never commit real credentials.
 
 A successful health response does not mean the database or business features are ready. The categories route is a small live API feature. The listings discovery route is implemented but needs a configured PostgreSQL database and published listing records before it can return real marketplace results. Listing creation and seller authentication are not enabled yet.
 
