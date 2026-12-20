@@ -32,12 +32,17 @@ try {
   assert.match(capturedSql, /status = 'published'/);
   assert.match(capturedSql, /title ILIKE \$5/);
   assert.ok(!capturedSql.includes('Karachi'));
-  assert.deepEqual(capturedValues, ['product', 'solar', 'PK', 'Karachi', '%solar%', 10, 0]);
+  assert.deepEqual(capturedValues, ['product', 'solar', 'PK', 'Karachi', '%solar%', 11, 0]);
   assert.equal(response.json().data.pagination.has_more, false);
 
   const businessFilter = await app.inject({ method: 'GET', url: '/api/v1/discover?type=business' });
   assert.equal(businessFilter.statusCode, 200);
-  assert.deepEqual(capturedValues, ['business', 20, 0]);
+  assert.deepEqual(capturedValues, ['business', 21, 0]);
+
+  const nextPage = await app.inject({ method: 'GET', url: '/api/v1/discover?limit=10&offset=20' });
+  assert.equal(nextPage.statusCode, 200);
+  assert.deepEqual(capturedValues, [11, 20]);
+  assert.equal(nextPage.json().data.pagination.offset, 20);
 
   const invalidType = await app.inject({ method: 'GET', url: '/api/v1/discover?type=person' });
   assert.equal(invalidType.statusCode, 400);
