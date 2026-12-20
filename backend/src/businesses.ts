@@ -7,7 +7,6 @@ type BusinessRow = {
   category_slug: string | null;
   country_code: string | null;
   city: string | null;
-  public_address: string | null;
   created_at: Date | string;
 };
 
@@ -87,7 +86,7 @@ export function registerBusinessRoutes(app: FastifyInstance, database: BusinessQ
 
     const sql = `
       SELECT id, name, description, category_slug, country_code, city,
-             public_address, created_at
+             created_at
       FROM businesses
       WHERE ${conditions.join(' AND ')}
       ORDER BY created_at DESC, id DESC
