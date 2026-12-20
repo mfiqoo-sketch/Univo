@@ -16,7 +16,8 @@
     "check:migrations": "node scripts/check-migrations.mjs",
     "test:catalog": "node scripts/test-catalog.mjs",
     "test:listings": "node scripts/test-listings.mjs",
-    "test:businesses": "node scripts/test-businesses.mjs"
+    "test:businesses": "node scripts/test-businesses.mjs",
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "fastify": "5.2.1",
