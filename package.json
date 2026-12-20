@@ -1,0 +1,28 @@
+{
+  "name": "univo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UNIVO — One World. One Connection.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "tsx watch backend/src/server.ts",
+    "build:api": "tsc -p backend/tsconfig.json",
+    "start:api": "node backend/dist/server.js",
+    "check:frontend": "node --check app.js",
+    "check:project": "node scripts/check-project.mjs",
+    "check": "npm run check:frontend && npm run check:project && npm run build:api"
+  },
+  "dependencies": {
+    "fastify": "5.2.1",
+    "pg": "8.13.1",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "@types/pg": "8.11.11",
+    "tsx": "4.19.3",
+    "typescript": "5.8.2"
+  }
+}
