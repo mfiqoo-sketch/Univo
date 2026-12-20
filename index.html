@@ -18,6 +18,7 @@
       </a>
       <div class="top-actions">
         <button class="icon-button ai-header-button" type="button" id="open-ai" aria-label="Open UNIVO AI assistant" title="UNIVO AI">✦</button>
+        <button class="icon-button menu-header-button" type="button" id="open-menu" aria-label="Open menu" title="Menu">☰</button>
         <button class="avatar" type="button" id="profile-avatar" aria-label="Profile">G</button>
       </div>
     </header>
@@ -105,6 +106,13 @@
         <div class="assistant-input-wrap"><textarea id="assistant-input" rows="2" placeholder="Type your request..." aria-label="Ask UNIVO AI"></textarea><div class="assistant-controls"><button type="button" id="voice-button" class="voice-button" aria-label="Use voice input" title="Voice input">🎙</button><span id="voice-status">Text or voice</span><button type="button" id="assistant-send" class="primary-button">Ask UNIVO <span>↗</span></button></div></div>
         <p class="assistant-disclaimer">Early preview · Live global AI search is not connected yet.</p>
         <div id="assistant-response" class="assistant-response" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+    <section class="popup-layer" id="design-popup" hidden aria-labelledby="popup-title">
+      <button class="popup-backdrop" type="button" data-popup-close aria-label="Close popup"></button>
+      <div class="popup-dialog" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <div class="popup-head"><div><span class="eyebrow">UNIVO EXPERIENCE</span><h2 id="popup-title">Explore</h2></div><button class="popup-close" type="button" data-popup-close aria-label="Close">×</button></div>
+        <div class="popup-content" id="popup-content"></div>
       </div>
     </section>
     <nav class="bottom-nav" aria-label="Main navigation">
