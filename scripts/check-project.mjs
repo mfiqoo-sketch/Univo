@@ -40,7 +40,7 @@ if (/key: DATABASE_URL/.test(renderConfig)) {
 }
 
 const serviceWorker = await readFile('service-worker.js', 'utf8');
-if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v4['"]/.test(serviceWorker)) {
+if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v5['"]/.test(serviceWorker)) {
   console.error('service-worker.js must use the current app-shell cache version.');
   process.exitCode = 1;
 }
@@ -89,6 +89,8 @@ const assistantElements = [
   'id="assistant-send"',
   'id="voice-button"',
   'id="assistant-response"',
+  'id="country-filter"',
+  'id="city-filter"',
 ];
 for (const element of assistantElements) {
   if (!html.includes(element)) {
@@ -103,6 +105,10 @@ for (const feature of [
   "document.querySelector('#assistant-send')",
   'window.SpeechRecognition',
   "document.querySelector('#close-ai')",
+  "document.querySelector('#country-filter')",
+  "document.querySelector('#city-filter')",
+  "params.set('country',country.toUpperCase())",
+  "params.set('city',city)",
 ]) {
   if (!app.includes(feature)) {
     console.error(`UNIVO AI interaction check is missing ${feature}`);
