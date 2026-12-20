@@ -106,3 +106,43 @@ h1 span{
 @media(max-width:850px){
   .category-card:hover,.category-card.active{box-shadow:none}
 }
+
+
+/* UNIVO assistant — match the premium black and champagne-gold identity */
+.assistant-backdrop{background:rgba(3,3,4,.82)}
+.assistant-dialog{
+  border-color:rgba(224,195,132,.3);
+  background:linear-gradient(155deg,#1d1b17 0%,#111113 72%);
+  box-shadow:0 28px 100px #000b,0 0 48px rgba(174,129,53,.08)
+}
+.assistant-symbol{
+  background:linear-gradient(145deg,#f3dfa9,#b88b43);
+  color:#21190d
+}
+.close-assistant{color:#f1e5ca}
+.assistant-examples button{
+  border-color:rgba(224,195,132,.24);
+  background:rgba(224,195,132,.055);
+  color:#ead8ad
+}
+.assistant-examples button:hover{background:rgba(224,195,132,.13)}
+.assistant-input-wrap{
+  border-color:rgba(224,195,132,.42);
+  background:#0b0b0d
+}
+.assistant-input-wrap textarea::placeholder{color:#918979}
+.assistant-controls>span,.assistant-disclaimer{color:#a69d8c}
+.voice-button{
+  background:#292319;
+  color:#f0d9a2;
+  border-color:rgba(224,195,132,.3)
+}
+.voice-button.listening{
+  background:#49331b;
+  border-color:#e5bd6e
+}
+.assistant-response{
+  color:#eee4d0;
+  border-color:rgba(224,195,132,.2);
+  background:rgba(224,195,132,.055)
+}
