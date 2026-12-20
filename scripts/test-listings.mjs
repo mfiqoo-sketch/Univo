@@ -46,7 +46,9 @@ try {
     method: 'GET',
     url: '/api/v1/listings?city=Karachi%27%20OR%201%3D1',
   });
-  assert.equal(injection.statusCode, 200);\n  assert.ok(!capturedSql.includes("Karachi' OR 1=1"));\n  assert.equal(capturedValues[0], "Karachi' OR 1=1");
+  assert.equal(injection.statusCode, 200);
+  assert.ok(!capturedSql.includes("Karachi' OR 1=1"));
+  assert.equal(capturedValues[0], "Karachi' OR 1=1");
 
   const noDatabase = Fastify();
   registerListingRoutes(noDatabase, null);
