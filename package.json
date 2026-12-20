@@ -12,7 +12,8 @@
     "start:api": "node backend/dist/server.js",
     "check:frontend": "node --check app.js",
     "check:project": "node scripts/check-project.mjs",
-    "check": "npm run check:frontend && npm run check:project && npm run build:api"
+    "check": "npm run check:frontend && npm run check:project && npm run check:migrations && npm run build:api",
+    "check:migrations": "node scripts/check-migrations.mjs"
   },
   "dependencies": {
     "fastify": "5.2.1",
