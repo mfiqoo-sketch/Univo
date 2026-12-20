@@ -25,3 +25,84 @@
 .assistant-disclaimer{font-size:9px;color:#8292ad;text-align:center;margin:13px 0 0}.assistant-response{margin-top:14px;padding:13px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#cbd8ed;font-size:11px;line-height:1.6}
 @media(max-width:560px){.assistant-panel{padding:10px;align-items:end}.assistant-dialog{width:100%;max-height:88vh;border-radius:22px 22px 14px 14px;padding:20px}.assistant-welcome{margin-top:23px}.assistant-welcome h2{font-size:22px}.assistant-examples{gap:6px}.assistant-examples button{font-size:9px}.assistant-controls .primary-button{padding:11px 12px}}
 @media(prefers-reduced-motion:reduce){.assistant-dialog{animation:none}}
+
+
+/* UNIVO Premium Global theme — black, champagne gold and warm ivory */
+:root{
+  color-scheme:dark;
+  --bg:#0b0b0d;--panel:#171719;--panel2:#202022;
+  --text:#f7f3ea;--muted:#b5afa3;--line:rgba(224,195,132,.17);
+  --blue:#e6c477;--cyan:#f0dfb5;
+}
+body{
+  background:
+    radial-gradient(ellipse at 82% 3%,rgba(174,129,53,.17),transparent 34%),
+    radial-gradient(ellipse at 8% 35%,rgba(255,255,255,.035),transparent 32%),
+    #0b0b0d;
+}
+.topbar{border-bottom-color:rgba(224,195,132,.2)}
+.brand-mark{
+  border:1px solid #d9b66c;
+  background:linear-gradient(145deg,#f3d991,#a8792f);
+  color:#19140b;box-shadow:0 7px 28px rgba(201,157,72,.22)
+}
+.ai-header-button{color:#f0d38f;background:linear-gradient(145deg,#302719,#1b1812);border-color:#c9a45b66}
+.avatar{background:linear-gradient(140deg,#f0d99d,#a77b35);color:#20180b}
+.eyebrow{color:#dfbd76}
+.status-dot{background:#d8b46b;box-shadow:0 0 10px #d8b46b}
+h1 span{
+  background:linear-gradient(90deg,#f5e5b7 0%,#d8b46b 48%,#a87936 100%);
+  color:transparent;background-clip:text
+}
+.globe{
+  color:#f0d28a;
+  background:radial-gradient(circle at 35% 25%,#8b6b37,#3e321f 58%,#15120d);
+  box-shadow:inset -17px -13px 35px #080705,0 0 65px rgba(205,164,86,.23)
+}
+.orbit{border-color:#d7b66d77}.orbit-two{border-color:#f0dfb566}
+.spark{background:#f5d98e;box-shadow:0 0 15px #f5d98e}
+.search-panel{background:#f5f0e5;box-shadow:0 15px 45px #0007}
+.search-panel input{color:#201d17}.search-panel input::placeholder{color:#827b6e}
+.search-icon{color:#756a55}
+.primary-button{
+  background:linear-gradient(120deg,#f1d58e,#c4933d);
+  color:#21180b;box-shadow:0 7px 22px rgba(196,147,61,.18)
+}
+.primary-button:hover{filter:brightness(1.07)}
+.search-hint{color:#a79d8b}
+.category-card{
+  background:linear-gradient(145deg,#1b1a19,#121212);
+  border-color:rgba(224,195,132,.16)
+}
+.category-card:hover,.category-card.active{
+  border-color:#d6b66f99;
+  background:linear-gradient(145deg,#302719,#191714);
+  box-shadow:0 9px 28px rgba(0,0,0,.2)
+}
+.category-icon{background:#342b1b;color:#e8c979}
+.demo-label{color:#e7ca88;border-color:#a889514a}
+.listing-card{background:#171719;border-color:rgba(224,195,132,.16)}
+.arrow{color:#e5c477}
+.connect-banner{
+  border-color:#d5b46b3d;
+  background:linear-gradient(110deg,#282117,#171615 65%,#302619)
+}
+.banner-orb{
+  background:radial-gradient(circle at 30% 25%,#f4dfaa,#bd9145 65%,#49351b);
+  color:#21180b;box-shadow:0 0 40px rgba(220,180,98,.22)
+}
+.nav-item.selected{color:#e6c477}
+.bottom-nav{background:#11100ef2;border-top-color:rgba(224,195,132,.18)}
+.toast{background:#f1e5c7;color:#211a10}
+.assistant-dialog{
+  border-color:#c9a45b55;
+  background:linear-gradient(155deg,#292319,#141312 70%);
+}
+.assistant-symbol{background:linear-gradient(140deg,#f3dfa9,#c3974d);color:#21180b}
+.assistant-examples button{border-color:#d5b46b40;color:#ead5a4}
+.assistant-input-wrap{border-color:#c9a45b66;background:#100f0d}
+.voice-button{background:#2b2419;color:#f0dba8}
+.assistant-response{background:#ffffff08;border-color:#c9a45b30}
+@media(max-width:850px){
+  .category-card:hover,.category-card.active{box-shadow:none}
+}
