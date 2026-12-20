@@ -39,7 +39,7 @@ if (/key: DATABASE_URL/.test(renderConfig)) {
 }
 
 const serviceWorker = await readFile('service-worker.js', 'utf8');
-if (!/const CACHE_NAME =?\s*['"]univo-shell-v3['"]/.test(serviceWorker)) {
+if (!/const\s+CACHE_NAME\s*=\s*['"]univo-shell-v3['"]/.test(serviceWorker)) {
   console.error('service-worker.js must use the current app-shell cache version.');
   process.exitCode = 1;
 }
