@@ -1,5 +1,6 @@
 import Fastify from 'fastify';
 import { config } from './config.js';
+import { checkDatabase, closeDatabase } from './db.js';
 
 const app = Fastify({
   logger: { level: config.LOG_LEVEL },
@@ -20,12 +21,15 @@ app.get('/api/v1/ready', async (_request, reply) => {
     });
   }
 
-  // Database connectivity is deliberately not reported as ready until
-  // the PostgreSQL adapter and connection checks are added in the next stage.
-  return reply.code(503).send({
-    status: 'not_ready',
-    reason: 'Database adapter is not implemented yet',
-  });
+  try {
+    await checkDatabase();
+    return { status: 'ready', database: 'connected' };
+  } catch {
+    return reply.code(503).send({
+      status: 'not_ready',
+      reason: 'Database connection check failed',
+    });
+  }
 });
 
 app.setNotFoundHandler(async (_request, reply) => {
@@ -37,9 +41,14 @@ app.setNotFoundHandler(async (_request, reply) => {
   });
 });
 
+app.addHook('onClose', async () => {
+  await closeDatabase();
+});
+
 try {
   await app.listen({ host: config.HOST, port: config.PORT });
 } catch (error) {
   app.log.error(error);
+  await app.close();
   process.exitCode = 1;
 }
