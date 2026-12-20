@@ -23,13 +23,70 @@ cards.forEach(card=>card.addEventListener('click',()=>{
   resultsTitle.textContent=category==='all'?'Explore what’s possible':card.querySelector('strong').textContent;
   filterContent(category,searchInput.value.trim());
 }));
-function runSearch(){
+function categoryForKind(kind){
+  if(kind==='product')return 'shopping';
+  if(kind==='service')return 'services';
+  return 'food';
+}
+function renderLiveResults(items){
+  const grid=document.querySelector('#listing-grid');
+  grid.replaceChildren();
+  for(const item of items){
+    const article=document.createElement('article');
+    article.className='listing-card';
+    article.dataset.category=categoryForKind(item.kind);
+    const art=document.createElement('div');
+    art.className='listing-art '+(item.kind==='product'?'shop-art':item.kind==='service'?'service-art':'food-art');
+    const kind=document.createElement('span');
+    kind.textContent=String(item.kind||'result').toUpperCase();
+    const heading=document.createElement('b');
+    heading.textContent=item.title||'Untitled result';
+    art.append(kind,heading);
+    const info=document.createElement('div');
+    info.className='listing-info';
+    const details=document.createElement('div');
+    const title=document.createElement('strong');
+    title.textContent=item.title||'Untitled result';
+    const meta=document.createElement('small');
+    meta.textContent=[item.city,item.country_code].filter(Boolean).join(', ')||item.description||'UNIVO discovery result';
+    details.append(title,meta);
+    const arrow=document.createElement('span');
+    arrow.className='arrow';
+    arrow.textContent='↗';
+    info.append(details,arrow);
+    article.append(art,info);
+    grid.append(article);
+  }
+  emptyState.hidden=items.length!==0;
+  emptyState.textContent='No published results found. Try a different search.';
+}
+async function runSearch(){
   const query=searchInput.value.trim();
   if(!query){notify('Type what you are looking for.');searchInput.focus();return}
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
-  resultsTitle.textContent='Search preview: '+query;
-  filterContent('all',query);
-  notify('Showing matching sample cards. Live global search is not connected yet.');
+  resultsTitle.textContent='Search results: '+query;
+  const apiBase=window.UNIVO_CONFIG?.API_BASE_URL?.trim();
+  if(!apiBase){
+    filterContent('all',query);
+    notify('Preview mode: live global search will activate when the API is hosted.');
+    return;
+  }
+  searchButton.disabled=true;
+  searchButton.textContent='Searching…';
+  try{
+    const endpoint=apiBase.replace(/\\/+$/,'')+'/api/v1/discover?'+new URLSearchParams({q:query,limit:'20'});
+    const response=await fetch(endpoint,{headers:{Accept:'application/json'},credentials:'omit'});
+    if(!response.ok)throw new Error(response.status===503?'The discovery database is not ready yet.':'Global search is temporarily unavailable.');
+    const payload=await response.json();
+    const items=Array.isArray(payload?.data?.items)?payload.data.items:[];
+    renderLiveResults(items);
+    notify(items.length?'Found '+items.length+' published results.':'No published results found.');
+  }catch(error){
+    notify(error.message||'Could not connect to global search.');
+  }finally{
+    searchButton.disabled=false;
+    searchButton.textContent='Search';
+  }
 }
 searchButton.addEventListener('click',runSearch);
 searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
