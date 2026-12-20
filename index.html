@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="UNIVO — One World. One Connection. Discover people, products and services.">
+  <title>UNIVO — One World. One Connection.</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/univo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="UNIVO home">
+        <span class="brand-mark">U</span><span>UNIVO</span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" type="button" aria-label="Notifications" title="Notifications">♧</button>
+        <button class="avatar" type="button" aria-label="Profile">G</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="status-dot"></span> ONE WORLD. ONE CONNECTION.</span>
+          <h1>Everything you need.<br><span>Connected in one place.</span></h1>
+          <p>Discover nearby services, explore products, and connect with businesses — wherever life takes you.</p>
+        </div>
+        <div class="globe-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="globe"><span>U</span></div>
+          <i class="spark spark-one"></i><i class="spark spark-two"></i><i class="spark spark-three"></i>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Search UNIVO">
+        <div class="search-icon" aria-hidden="true">⌕</div>
+        <label class="visually-hidden" for="global-search">Search products, services and places</label>
+        <input id="global-search" type="search" placeholder="Search anything — products, services, places..." autocomplete="off">
+        <button id="search-button" class="primary-button" type="button">Search</button>
+      </section>
+      <p class="search-hint">Try “coffee near me”, “wristwatch” or “electrician”.</p>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><span class="eyebrow">EXPLORE UNIVO</span><h2>What are you looking for?</h2></div>
+          <span class="section-note">A simpler way to get things done</span>
+        </div>
+        <div class="category-grid" id="category-grid">
+          <button class="category-card active" data-category="all"><span class="category-icon">✦</span><strong>Discover</strong><small>Explore everything</small></button>
+          <button class="category-card" data-category="shopping"><span class="category-icon">◇</span><strong>Shopping</strong><small>Products & stores</small></button>
+          <button class="category-card" data-category="food"><span class="category-icon">⌁</span><strong>Food & dining</strong><small>Restaurants nearby</small></button>
+          <button class="category-card" data-category="services"><span class="category-icon">⚙</span><strong>Local services</strong><small>People who can help</small></button>
+          <button class="category-card" data-category="vehicles"><span class="category-icon">↗</span><strong>Vehicles</strong><small>Cars & motorcycles</small></button>
+          <button class="category-card" data-category="property"><span class="category-icon">⌂</span><strong>Property</strong><small>Homes & spaces</small></button>
+        </div>
+      </section>
+
+      <section class="section-block results-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">DISCOVER</span><h2 id="results-title">Explore what’s possible</h2></div>
+          <span class="demo-label">SAMPLE PREVIEW</span>
+        </div>
+        <div class="listing-grid" id="listing-grid">
+          <article class="listing-card" data-category="food">
+            <div class="listing-art food-art"><span>FOOD & DINING</span><b>Good food,<br>close by.</b></div>
+            <div class="listing-info"><div><strong>Restaurants & cafés</strong><small>Discover local places</small></div><span class="arrow">↗</span></div>
+          </article>
+          <article class="listing-card" data-category="shopping">
+            <div class="listing-art shop-art"><span>GLOBAL SHOPPING</span><b>Find your<br>next favourite.</b></div>
+            <div class="listing-info"><div><strong>Products & stores</strong><small>Explore shopping options</small></div><span class="arrow">↗</span></div>
+          </article>
+          <article class="listing-card" data-category="services">
+            <div class="listing-art service-art"><span>LOCAL SERVICES</span><b>Help is<br>closer.</b></div>
+            <div class="listing-info"><div><strong>Services near you</strong><small>Find skilled professionals</small></div><span class="arrow">↗</span></div>
+          </article>
+          <article class="listing-card" data-category="vehicles">
+            <div class="listing-art vehicle-art"><span>MARKETPLACE</span><b>Make your<br>next move.</b></div>
+            <div class="listing-info"><div><strong>Cars & motorcycles</strong><small>Browse local listings</small></div><span class="arrow">↗</span></div>
+          </article>
+        </div>
+        <p id="empty-state" class="empty-state" hidden>No preview categories match that search. Try another keyword.</p>
+      </section>
+
+      <section class="connect-banner">
+        <div><span class="eyebrow">BUILT AROUND YOU</span><h2>From a local need to a global connection.</h2><p>One account. A growing world of useful services.</p></div>
+        <span class="banner-orb" aria-hidden="true">U</span>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a class="nav-item selected" href="#top"><span>⌂</span>Home</a>
+      <a class="nav-item" href="#category-grid"><span>⌕</span>Explore</a>
+      <a class="nav-item" href="#results-title"><span>◇</span>Market</a>
+      <button class="nav-item" type="button" id="coming-soon"><span>✉</span>Connect</button>
+      <button class="nav-item" type="button" id="profile-button"><span>○</span>Profile</button>
+    </nav>
+    <footer><span>© <span id="year"></span> UNIVO</span><span>One World. One Connection.</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
