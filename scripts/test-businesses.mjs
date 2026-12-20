@@ -12,7 +12,6 @@ const sample = [{
   category_slug: 'services',
   country_code: 'PK',
   city: 'Karachi',
-  public_address: null,
   created_at: '2026-12-20T00:00:00.000Z',
 }];
 
@@ -31,9 +30,9 @@ try {
   });
   assert.equal(response.statusCode, 200);
   assert.equal(response.json().data.items[0].name, 'Karachi Solar Services');
+  assert.ok(!Object.hasOwn(response.json().data.items[0], 'public_address'));
   assert.match(capturedSql, /status = 'published'/);
   assert.match(capturedSql, /name ILIKE \$4/);
-  assert.match(capturedSql, /public_address/);
   assert.ok(!capturedSql.includes('Karachi'));
   assert.deepEqual(capturedValues, ['services', 'PK', 'Karachi', '%solar%', 10, 0]);
 
