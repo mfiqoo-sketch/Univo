@@ -7,7 +7,7 @@ const resetSearchButton=document.querySelector('#reset-search');
 let discoveryOffset=0;
 let discoveryHasMore=false;
 let discoveryRequestId=0;
-let lastDiscovery={query:'',category:'all',country:'',city:''};
+let lastDiscovery={query:'',category:'all',country:'',city:'',type:''};
 const cards=[...document.querySelectorAll('.category-card')];
 const listings=[...document.querySelectorAll('.listing-card')];
 const emptyState=document.querySelector('#empty-state');
@@ -70,7 +70,7 @@ function renderLiveResults(items,append=false){
   emptyState.hidden=grid.children.length!==0;
   emptyState.textContent='No published results found. Try a different search.';
 }
-async function performDiscovery(query='',category='all',country='',city='',append=false){
+async function performDiscovery(query='',category='all',country='',city='',append=false,type=''){
   const requestId=++discoveryRequestId;
   const apiBase=window.UNIVO_CONFIG?.API_BASE_URL?.trim();
   if(!apiBase){
@@ -79,13 +79,14 @@ async function performDiscovery(query='',category='all',country='',city='',appen
     notify(country||city?'Location filters are ready; live location search needs the hosted API.':'Preview mode: live category search will activate when the API is hosted.');
     return;
   }
-  if(!append){discoveryOffset=0;lastDiscovery={query,category,country,city};loadMoreButton.hidden=true;}
+  if(!append){discoveryOffset=0;lastDiscovery={query,category,country,city,type};loadMoreButton.hidden=true;}
   loadMoreButton.disabled=true;
   if(!append){searchButton.disabled=true;searchButton.textContent='Searching…';}
   loadMoreButton.textContent='Loading…';
   try{
     const params=new URLSearchParams({limit:'20',offset:String(discoveryOffset)});
     if(query)params.set('q',query);
+    if(type)params.set('type',type);
     if(category!=='all')params.set('category',category);
     if(country)params.set('country',country.toUpperCase());
     if(city)params.set('city',city);
@@ -115,7 +116,7 @@ async function performDiscovery(query='',category='all',country='',city='',appen
     }
   }
 }
-function runSearch(){
+function runSearch(type=''){
   const query=searchInput.value.trim();
   const country=countryFilter.value.trim();
   const city=cityFilter.value.trim();
@@ -123,9 +124,9 @@ function runSearch(){
   if(country&&!/^[a-zA-Z]{2}$/.test(country)){notify('Use a two-letter country code, such as PK.');countryFilter.focus();return}
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category===activeCategory));
   resultsTitle.textContent=query?'Search results: '+query:'Explore '+[city,country.toUpperCase()].filter(Boolean).join(', ');
-  performDiscovery(query,activeCategory,country,city);
+  performDiscovery(query,activeCategory,country,city,false,type);
 }
-loadMoreButton.addEventListener('click',()=>performDiscovery(lastDiscovery.query,lastDiscovery.category,lastDiscovery.country,lastDiscovery.city,true));
+loadMoreButton.addEventListener('click',()=>performDiscovery(lastDiscovery.query,lastDiscovery.category,lastDiscovery.country,lastDiscovery.city,true,lastDiscovery.type));
 resetSearchButton.addEventListener('click',()=>{
   searchInput.value='';countryFilter.value='';cityFilter.value='';activeCategory='all';
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
@@ -162,8 +163,11 @@ function sendAssistantRequest(){
   searchInput.value=request;
   activeCategory='all';
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
+  const intent=request.toLowerCase();
+  const type=/\\b(product|products|item|items|buy|shopping)\\b/.test(intent)?'product':/\\b(service|services|repair|repairing|professional|professionals)\\b/.test(intent)?'service':/\\b(business|businesses|shop|shops|company|companies)\\b/.test(intent)?'business':'';
+  resultsTitle.textContent='UNIVO discovery: '+request;
   closeAssistant();
-  runSearch();
+  runSearch(type);
 }
 document.querySelector('#assistant-send').addEventListener('click',sendAssistantRequest);
 assistantInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAssistantRequest()}});
