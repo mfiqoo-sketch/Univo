@@ -91,6 +91,7 @@ const assistantElements = [
   'id="assistant-response"',
   'id="country-filter"',
   'id="city-filter"',
+  'id="load-more"',
 ];
 for (const element of assistantElements) {
   if (!html.includes(element)) {
@@ -109,6 +110,9 @@ for (const feature of [
   "document.querySelector('#city-filter')",
   "params.set('country',country.toUpperCase())",
   "params.set('city',city)",
+  "offset:String(discoveryOffset)",
+  "pagination?.has_more===true",
+  "renderLiveResults(items,append)",
 ]) {
   if (!app.includes(feature)) {
     console.error(`UNIVO AI interaction check is missing ${feature}`);
