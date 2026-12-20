@@ -42,3 +42,8 @@ A successful health response does not mean the database or business features are
 Initial register, login and logout routes are scaffolded in `src/auth.ts`. They remain disabled by default (`AUTH_ENABLED=false`). Registration stores a scrypt password hash and creates a pending account; login is restricted to active accounts. Contact verification, activation workflow, rate limiting, session identity middleware, password recovery and production security review are not implemented. Do not enable these routes on a public deployment yet.
 
 The session migration is `migrations/002_user_sessions.sql`. Business moderation uses `migrations/004_business_moderation.sql`, which adds explicit admin roles and a review audit table. Apply migrations in numeric order after a reviewed backup. New accounts default to the ordinary `user` role; grant `admin` only through a trusted private database operation documented in `migrations/README.md`.
+
+## Unified global discovery
+
+`GET /api/v1/discover` combines published products, services and business profiles into one location-aware result stream. Supported query parameters are `q`, `type` (`product`, `service`, or `business`), `category`, `country` (two-letter code), `city`, `limit` (1–50), and `offset`. Results use a shared shape with `kind`, `title`, `description`, category, location, and optional price/currency fields. Business private addresses are never included. The endpoint requires the configured PostgreSQL database and returns 503 while it is unavailable. It is an API foundation; the GitHub Pages preview is not yet connected to a live backend or populated database.
+
