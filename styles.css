@@ -301,3 +301,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .popup-tile small{font-size:9px}
 }
 @media(hover:none){.listing-card:hover,.popup-tile:hover{transform:none}}
+
+/* Dedicated popup layouts: profile, communication, activity and preferences */
+.popup-hero{display:flex;align-items:center;gap:15px;padding:19px;margin:2px 0 15px;border:1px solid rgba(224,195,132,.22);border-radius:19px;background:radial-gradient(circle at 100% 0%,rgba(218,177,99,.15),transparent 52%),linear-gradient(125deg,#292318,#171615)}
+.popup-hero-mark{display:grid;place-items:center;flex:0 0 55px;width:55px;height:55px;border-radius:18px;background:linear-gradient(145deg,#f1d99c,#ad7d35);color:#21180b;font:800 22px Manrope,sans-serif;box-shadow:0 8px 25px rgba(185,139,59,.18)}
+.popup-hero strong{display:block;color:#f4e8cd;font:700 14px Manrope,sans-serif;line-height:1.35}
+.popup-hero p{margin:5px 0 0;color:#b9ae9b;font-size:11px;line-height:1.6}
+.popup-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 15px}
+.popup-shortcut{min-width:0;padding:14px 11px;border:1px solid rgba(224,195,132,.18);border-radius:15px;background:linear-gradient(150deg,#211e19,#151515)}
+.popup-shortcut>span{display:grid;place-items:center;width:31px;height:31px;margin-bottom:10px;border-radius:10px;background:#382c1a;color:#e8c979;font-size:16px}
+.popup-shortcut strong,.popup-shortcut small{display:block}
+.popup-shortcut strong{font:650 11px Manrope,sans-serif;color:#f0e5d0}
+.popup-shortcut small{margin-top:4px;color:#a9a08f;font-size:9px;line-height:1.45}
+.popup-group{margin:18px 0 0}
+.popup-group h3{margin:0 0 8px;color:#cdb77f;font:700 9px 'DM Sans',sans-serif;letter-spacing:1.5px}
+.popup-setting-item{display:flex;align-items:center;gap:12px;padding:13px 12px;border-bottom:1px solid rgba(224,195,132,.11)}
+.popup-setting-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(224,195,132,.15);border-radius:11px;background:#292319;color:#e6c477;font-size:15px}
+.popup-setting-item>div{min-width:0;flex:1}
+.popup-setting-item strong,.popup-setting-item small{display:block}
+.popup-setting-item strong{color:#eee4d1;font:600 11px Manrope,sans-serif}
+.popup-setting-item small{margin-top:4px;color:#a79d8b;font-size:9px}
+.popup-setting-item>b{color:#bca36e;font-size:22px;font-weight:400}
+@media(max-width:560px){
+ .popup-hero{padding:15px;gap:12px;border-radius:16px}
+ .popup-hero-mark{flex-basis:48px;width:48px;height:48px;border-radius:15px}
+ .popup-shortcuts{gap:7px}
+ .popup-shortcut{padding:11px 8px;border-radius:13px}
+ .popup-shortcut strong{font-size:10px}
+ .popup-shortcut small{font-size:8px}
+ .popup-setting-item{padding:12px 8px}
+}
