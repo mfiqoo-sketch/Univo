@@ -3,6 +3,7 @@ const searchButton=document.querySelector('#search-button');
 const countryFilter=document.querySelector('#country-filter');
 const cityFilter=document.querySelector('#city-filter');
 const loadMoreButton=document.querySelector('#load-more');
+const resetSearchButton=document.querySelector('#reset-search');
 let discoveryOffset=0;
 let discoveryHasMore=false;
 let lastDiscovery={query:'',category:'all',country:'',city:''};
@@ -120,6 +121,12 @@ function runSearch(){
   performDiscovery(query,activeCategory,country,city);
 }
 loadMoreButton.addEventListener('click',()=>performDiscovery(lastDiscovery.query,lastDiscovery.category,lastDiscovery.country,lastDiscovery.city,true));
+resetSearchButton.addEventListener('click',()=>{
+  searchInput.value='';countryFilter.value='';cityFilter.value='';activeCategory='all';
+  cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
+  resultsTitle.textContent='Explore what’s possible';
+  performDiscovery('','all','','');
+});
 searchButton.addEventListener('click',runSearch);
 searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
 document.querySelector('#coming-soon').addEventListener('click',()=>notify('UNIVO Connect is planned for a future release.'));
