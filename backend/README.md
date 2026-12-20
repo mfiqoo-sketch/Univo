@@ -30,3 +30,10 @@ A successful health response does not mean the database or business features are
 - Never commit `.env`, database passwords, API keys or provider secrets.
 - Do not connect real payments or customer data to this starter.
 - Authentication, authorization, database migrations, rate limiting, audit events and production deployment are future tasks.
+
+
+## Authentication foundation
+
+Initial register, login and logout routes are scaffolded in `src/auth.ts`. They remain disabled by default (`AUTH_ENABLED=false`). Registration stores a scrypt password hash and creates a pending account; login is restricted to active accounts. Contact verification, activation workflow, rate limiting, session identity middleware, password recovery and production security review are not implemented. Do not enable these routes on a public deployment yet.
+
+The session migration is `migrations/002_user_sessions.sql`. Apply it only after migration 001 and a reviewed backup.
