@@ -477,3 +477,30 @@ h1 span{background:linear-gradient(90deg,#f0d9a5,#b9955d);color:transparent;back
  .listing-card,.category-card,.popup-tile,.primary-button{transition:none}
  .listing-card:hover,.category-card:hover,.popup-tile:hover,.primary-button:hover{transform:none}
 }
+
+
+/* UNIVO desktop composition and interaction polish */
+@media(min-width:900px){
+  .topbar{height:88px}
+  .hero{min-height:350px}
+  .search-panel{max-width:100%;min-height:66px}
+  .location-filters{max-width:760px;margin-left:3px}
+  .search-tools{max-width:760px}
+  .section-heading{align-items:center}
+  .category-grid{gap:13px}
+  .category-card{min-height:140px}
+  .listing-grid{gap:17px}
+  .listing-art{height:178px}
+}
+.top-actions .icon-button:active,.top-actions .avatar:active,
+.reset-search-button:active,.category-card:active{transform:scale(.97)}
+.search-panel input:focus-visible,.location-filters input:focus-visible{outline:none}
+.location-filters label:focus-within{border-color:rgba(224,195,132,.58);box-shadow:0 0 0 3px rgba(224,195,132,.07)}
+.search-tools .search-hint{max-width:600px}
+.empty-state{background:linear-gradient(145deg,rgba(224,195,132,.035),rgba(255,255,255,.012))}
+.section-heading .demo-label{white-space:nowrap}
+@media(max-width:560px){
+  .section-heading{align-items:center}
+  .section-heading .demo-label{font-size:8px;padding:5px 7px}
+  .location-filters label:focus-within{box-shadow:0 0 0 2px rgba(224,195,132,.08)}
+}
