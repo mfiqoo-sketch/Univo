@@ -11,7 +11,7 @@ function filterContent(category,query=''){
   let visible=0;
   listings.forEach(card=>{
     const categoryMatch=category==='all'||card.dataset.category===category;
-    const queryMatch=!query||card.textContent.toLowerCase().includes(query.toLowerCase())||categoryMatch;
+    const queryMatch=!query||card.textContent.toLowerCase().includes(query.toLowerCase());
     const show=categoryMatch&&queryMatch;
     card.hidden=!show;if(show)visible++;
   });
@@ -29,7 +29,7 @@ function runSearch(){
   cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
   resultsTitle.textContent='Search preview: '+query;
   filterContent('all',query);
-  notify('This is a design preview. Live search will be connected in a future stage.');
+  notify('Showing matching sample cards. Live global search is not connected yet.');
 }
 searchButton.addEventListener('click',runSearch);
 searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
