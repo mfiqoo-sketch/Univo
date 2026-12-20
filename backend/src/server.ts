@@ -12,7 +12,8 @@ const app = Fastify({
 
 registerAuthRoutes(app);
 registerCatalogRoutes(app);
-const listingDatabase = pool;\nregisterListingRoutes(app, listingDatabase ? { query: async (sql, values) => listingDatabase.query(sql, [...values]) } : null);
+const listingDatabase = pool;
+registerListingRoutes(app, listingDatabase ? { query: async (sql, values) => listingDatabase.query(sql, [...values]) } : null);
 
 app.get('/api/v1/health', async () => ({
   status: 'ok',
