@@ -76,6 +76,7 @@ async function performDiscovery(query='',category='all'){
     const params=new URLSearchParams({limit:'20'});
     if(query)params.set('q',query);
     if(typeMap[category])params.set('type',typeMap[category]);
+    if(category==='vehicles'||category==='property')params.set('category',category);
     const endpoint=apiBase.replace(/\/+$/,'')+'/api/v1/discover?'+params;
     const response=await fetch(endpoint,{headers:{Accept:'application/json'},credentials:'omit'});
     if(!response.ok)throw new Error(response.status===503?'The discovery database is not ready yet.':'Global search is temporarily unavailable.');
