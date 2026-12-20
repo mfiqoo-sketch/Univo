@@ -198,7 +198,9 @@ const popupViews={
   settings:{title:'Preferences & Settings',intro:'Make UNIVO feel right for you. These are visual design previews.',groups:[{title:'YOUR EXPERIENCE',items:[['◉','Language & region','Choose language and location'],['☼','Appearance','Dark theme · Champagne gold'],['⌖','Location preferences','Manage discovery location']]},{title:'ACCOUNT & PRIVACY',items:[['♙','Account details','Profile and sign-in preferences'],['◇','Privacy & visibility','Control what others can see'],['♧','Blocked accounts','Manage hidden contacts']]},{title:'SUPPORT',items:[['?','Help centre','Guides and common questions'],['✉','Contact UNIVO','Get assistance']]}]},
   notifications:{title:'Activity Centre',intro:'A clear overview of the updates that matter. These sample items demonstrate the future notification layout.',hero:{icon:'♧',title:'Your activity, organised',text:'Messages, connection requests and discovery updates will be grouped here.'},activity:[['✉','Messages','A dedicated inbox for conversations with people and businesses.','MESSAGES'],['＋','Connection requests','Review invitations and new connection activity.','CONNECTIONS'],['♡','Saved discovery','Updates related to saved interests and searches.','DISCOVERY'],['◎','Account updates','Important profile and security notices.','ACCOUNT']]}
 };
+let popupReturnFocus=null;
 function openDesignPopup(view='menu'){
+  popupReturnFocus=document.activeElement;
   const data=popupViews[view]||popupViews.menu;
   popupTitle.textContent=data.title;
   popupContent.replaceChildren();
@@ -214,11 +216,25 @@ function openDesignPopup(view='menu'){
   if(data.rows){for(const [label,status] of data.rows){const row=document.createElement('div');row.className='popup-row';const a=document.createElement('span');a.textContent=label;const b=document.createElement('span');b.textContent=status;row.append(a,b);popupContent.append(row)}}
   if(data.pills){for(const language of data.pills){const pill=document.createElement('span');pill.className='popup-pill';pill.textContent=language;popupContent.append(pill)}}
   designPopup.hidden=false;document.body.classList.add('assistant-open');
+  requestAnimationFrame(()=>designPopup.querySelector('.popup-close')?.focus());
 }
-function closeDesignPopup(){designPopup.hidden=true;document.body.classList.remove('assistant-open')}
+function closeDesignPopup(){
+  designPopup.hidden=true;document.body.classList.remove('assistant-open');
+  if(popupReturnFocus instanceof HTMLElement)popupReturnFocus.focus();
+}
 document.querySelector('#open-menu').addEventListener('click',()=>openDesignPopup('menu'));
 document.querySelectorAll('[data-popup-close]').forEach(button=>button.addEventListener('click',closeDesignPopup));
 document.querySelector('#profile-button').addEventListener('click',()=>openDesignPopup('profile'));
 document.querySelector('#profile-avatar').addEventListener('click',()=>openDesignPopup('profile'));
 document.querySelector('#coming-soon').addEventListener('click',()=>openDesignPopup('connect'));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!designPopup.hidden)closeDesignPopup()});
+
+/* Accessible popup keyboard flow */
+designPopup.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const focusable=[...designPopup.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden);
+  if(!focusable.length)return;
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+});
