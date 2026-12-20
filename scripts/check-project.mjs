@@ -7,6 +7,7 @@ const requiredFiles = [
   'manifest.webmanifest',
   'service-worker.js',
   'assets/univo-mark.svg',
+  'render.yaml',
 ];
 
 for (const file of requiredFiles) {
@@ -16,6 +17,25 @@ for (const file of requiredFiles) {
     console.error(`Missing required project file: ${file}`);
     process.exitCode = 1;
   }
+}
+
+const renderConfig = await readFile('render.yaml', 'utf8');
+for (const required of [
+  'name: univo-api',
+  'runtime: node',
+  'buildCommand: npm install && npm run build:api',
+  'startCommand: npm run start:api',
+  'healthCheckPath: /api/v1/health',
+  'value: "false"',
+]) {
+  if (!renderConfig.includes(required)) {
+    console.error(`render.yaml is missing required safe-preview setting: ${required}`);
+    process.exitCode = 1;
+  }
+}
+if (/key: DATABASE_URL/.test(renderConfig)) {
+  console.error('render.yaml must not request database credentials before a database is provisioned.');
+  process.exitCode = 1;
 }
 
 const html = await readFile('index.html', 'utf8');
