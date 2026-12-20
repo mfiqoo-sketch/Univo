@@ -92,6 +92,7 @@ const assistantElements = [
   'id="country-filter"',
   'id="city-filter"',
   'id="load-more"',
+  'id="reset-search"',
 ];
 for (const element of assistantElements) {
   if (!html.includes(element)) {
@@ -108,6 +109,8 @@ for (const feature of [
   "document.querySelector('#close-ai')",
   "document.querySelector('#country-filter')",
   "document.querySelector('#city-filter')",
+  "document.querySelector('#reset-search')",
+  "resetSearchButton.addEventListener('click'",
   "params.set('country',country.toUpperCase())",
   "params.set('city',city)",
   "offset:String(discoveryOffset)",
