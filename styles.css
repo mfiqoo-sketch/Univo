@@ -168,3 +168,10 @@ h1 span{
 .location-filters input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f7f3ea;font:12px 'DM Sans',sans-serif}
 .location-filters input::placeholder{color:#827969}
 @media(max-width:560px){.location-filters{gap:7px}.location-filters label{display:block;padding:8px 10px}.location-filters label span{display:block;margin-bottom:5px}.location-filters input{font-size:12px}}
+
+
+/* Discovery pagination */
+.load-more-wrap{display:flex;justify-content:center;margin:20px 0 4px}
+.load-more-button{border:1px solid rgba(224,195,132,.42);border-radius:12px;padding:12px 22px;background:linear-gradient(120deg,#292319,#171512);color:#ead5a4;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.load-more-button:hover{border-color:#e6c477;background:#302719}
+.load-more-button:disabled{opacity:.55;cursor:wait}
