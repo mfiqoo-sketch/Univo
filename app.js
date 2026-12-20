@@ -17,11 +17,13 @@ function filterContent(category,query=''){
   });
   emptyState.hidden=visible!==0;
 }
+let activeCategory='all';
 cards.forEach(card=>card.addEventListener('click',()=>{
   cards.forEach(item=>item.classList.toggle('active',item===card));
-  const category=card.dataset.category;
-  resultsTitle.textContent=category==='all'?'Explore what’s possible':card.querySelector('strong').textContent;
-  filterContent(category,searchInput.value.trim());
+  activeCategory=card.dataset.category;
+  const label=card.querySelector('strong').textContent;
+  resultsTitle.textContent=activeCategory==='all'?'Explore what’s possible':label;
+  performDiscovery(searchInput.value.trim(),activeCategory);
 }));
 function categoryForKind(kind){
   if(kind==='product')return 'shopping';
@@ -60,21 +62,21 @@ function renderLiveResults(items){
   emptyState.hidden=items.length!==0;
   emptyState.textContent='No published results found. Try a different search.';
 }
-async function runSearch(){
-  const query=searchInput.value.trim();
-  if(!query){notify('Type what you are looking for.');searchInput.focus();return}
-  cards.forEach(item=>item.classList.toggle('active',item.dataset.category==='all'));
-  resultsTitle.textContent='Search results: '+query;
+async function performDiscovery(query='',category='all'){
   const apiBase=window.UNIVO_CONFIG?.API_BASE_URL?.trim();
+  const typeMap={shopping:'product',services:'service',food:'business'};
   if(!apiBase){
-    filterContent('all',query);
-    notify('Preview mode: live global search will activate when the API is hosted.');
+    filterContent(category,query);
+    notify('Preview mode: live category search will activate when the API is hosted.');
     return;
   }
   searchButton.disabled=true;
   searchButton.textContent='Searching…';
   try{
-    const endpoint=apiBase.replace(/\/+$/,'')+'/api/v1/discover?'+new URLSearchParams({q:query,limit:'20'});
+    const params=new URLSearchParams({limit:'20'});
+    if(query)params.set('q',query);
+    if(typeMap[category])params.set('type',typeMap[category]);
+    const endpoint=apiBase.replace(/\/+$/,'')+'/api/v1/discover?'+params;
     const response=await fetch(endpoint,{headers:{Accept:'application/json'},credentials:'omit'});
     if(!response.ok)throw new Error(response.status===503?'The discovery database is not ready yet.':'Global search is temporarily unavailable.');
     const payload=await response.json();
@@ -87,6 +89,13 @@ async function runSearch(){
     searchButton.disabled=false;
     searchButton.textContent='Search';
   }
+}
+function runSearch(){
+  const query=searchInput.value.trim();
+  if(!query){notify('Type what you are looking for.');searchInput.focus();return}
+  cards.forEach(item=>item.classList.toggle('active',item.dataset.category===activeCategory));
+  resultsTitle.textContent='Search results: '+query;
+  performDiscovery(query,activeCategory);
 }
 searchButton.addEventListener('click',runSearch);
 searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch()});
