@@ -1,12 +1,17 @@
 {
   "name": "UNIVO — One World. One Connection.",
   "short_name": "UNIVO",
-  "description": "Discover people, products and services in one place.",
+  "description": "Discover people, products, businesses and services worldwide.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#10182b",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
   "icons": [
-    {"src":"assets/univo-mark.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {
+      "src": "assets/univo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
