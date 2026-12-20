@@ -504,3 +504,21 @@ h1 span{background:linear-gradient(90deg,#f0d9a5,#b9955d);color:transparent;back
   .section-heading .demo-label{font-size:8px;padding:5px 7px}
   .location-filters label:focus-within{box-shadow:0 0 0 2px rgba(224,195,132,.08)}
 }
+
+
+/* UNIVO refined popup motion, focus and touch targets */
+.popup-dialog{transform-origin:50% 42%;animation:univo-popup-in .24s cubic-bezier(.2,.75,.25,1) both}
+@keyframes univo-popup-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.popup-close{width:42px;height:42px;display:grid;place-items:center;font-size:25px;line-height:1;flex:0 0 42px}
+.popup-close:hover{background:#302719;border-color:rgba(224,195,132,.48)}
+.popup-setting-item{border:1px solid transparent;border-radius:13px;transition:background .18s,border-color .18s}
+.popup-setting-item:hover{background:rgba(224,195,132,.045);border-color:rgba(224,195,132,.12)}
+.popup-shortcut,.popup-preview-card,.profile-stat{min-width:0}
+.popup-shortcut{overflow-wrap:anywhere}
+.popup-content :focus-visible{outline:2px solid #e4c991;outline-offset:3px;border-radius:8px}
+@media(max-width:560px){
+ .popup-head{gap:12px}
+ .popup-close{width:44px;height:44px;flex-basis:44px}
+ .popup-shortcut{min-height:108px}
+}
+@media(prefers-reduced-motion:reduce){.popup-dialog{animation:none}}
